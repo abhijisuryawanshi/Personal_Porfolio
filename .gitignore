@@ -1,0 +1,8 @@
+# Built site (created by scripts/build.mjs)
+_site/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
