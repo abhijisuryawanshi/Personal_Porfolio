@@ -26,7 +26,7 @@ const SITE_CONFIG = {
   ],
 
   // ---------- Contact and profiles ----------
-  email: "your.email@example.com",
+  email: "abhijitsuryawanshi09@gmail.com",
   links: {
     github: "https://github.com/abhijisuryawanshi",
     linkedin: "https://www.linkedin.com/in/abhijit-suryawanshi-b3a311228/",
