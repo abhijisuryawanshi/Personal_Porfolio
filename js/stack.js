@@ -21,35 +21,40 @@
   const CLONING = 'artifact-cloning';
   const QUERYING = 'solution-querying';
   const CHAT = 'conversational-agent';
+  const PLATFORM = 'plexos-intelligence';
+  const LANGUAGE = 'plexos-language-assistant';
+  const REALTIME = 'real-time-interfaces';
+  const LIBRARY = 'component-library';
+  const GRID = 'grid-optimization';
   const TECHNOLOGIES = [
     { name: 'Java', icon: 'java', group: 'backend', note: 'A core backend language for me, used for services that need to be dependable and easy to maintain.' },
-    { name: 'React', icon: 'react', group: 'frontend', note: 'My choice for component-based interfaces with rich, fast interactions.' },
+    { name: 'React', icon: 'react', group: 'frontend', projects: [REALTIME, GRID], note: 'Used for live analytics dashboards and data grids that stay fast at scale.' },
     { name: 'Spring Boot', icon: 'spring', group: 'backend', note: 'How I structure Java services: clean REST endpoints, clear layers and production-ready defaults.' },
-    { name: 'Vue.js', icon: 'vue', group: 'frontend', note: 'Used at Energy Exemplar to modernize frontend applications with the Vue 3 Composition API.' },
-    { name: 'LangChain', icon: 'chain', group: 'ai', note: 'Building blocks for LLM applications: prompts, retrievers and tool integrations.' },
+    { name: 'Vue.js', icon: 'vue', group: 'frontend', projects: [LIBRARY, GRID, REALTIME, PLATFORM], note: 'Used at Energy Exemplar for a shared component library, large data grids and AI interfaces.' },
+    { name: 'LangChain', icon: 'chain', group: 'ai', projects: [PLATFORM], note: 'Building blocks for LLM applications: prompts, retrievers and tool integrations.' },
     { name: 'TypeScript', icon: 'ts', group: 'frontend', note: 'Typed contracts between interface and API, so mistakes surface before release.' },
     { name: 'Docker', icon: 'docker', group: 'cloud', note: 'Consistent, repeatable environments from my laptop to the cloud.' },
     { name: 'Node.js', icon: 'node', group: 'backend', note: 'Lightweight JavaScript services and APIs, together with Express.js.' },
     { name: 'Kafka', icon: 'kafka', group: 'cloud', note: 'Event streaming for systems where services react to changes instead of polling for them.' },
 
-    { name: 'WebSockets', icon: 'socket', group: 'frontend', note: 'Used at Energy Exemplar to deliver real-time notifications the moment something changes.' },
-    { name: 'Python', icon: 'python', group: 'backend', projects: [RAG], note: 'The main language behind my production AI assistants and retrieval pipelines.' },
-    { name: 'FastAPI', icon: 'bolt', group: 'backend', projects: [RAG, AGENTS, CHAT], note: 'Serves my AI agents, from validating requests to streaming answers back as they are written.' },
-    { name: 'LangGraph', icon: 'graph', group: 'ai', projects: [RAG, AGENTS, CHAT], note: 'Orchestrates my agents as graphs with shared state, checkpoints and human approvals.' },
-    { name: 'Claude Agent SDK', icon: 'burst', group: 'ai', projects: [AGENTS], note: 'Powers specialized agents that plan, call tools and complete multi-step tasks.' },
-    { name: 'Azure', icon: 'azure', group: 'cloud', projects: [RAG, AGENTS, CLONING], note: 'The cloud behind my enterprise work, from storage and messaging to running AI agents.' },
-    { name: '.NET', icon: 'dotnet', group: 'backend', projects: [CLONING, QUERYING], note: 'Behind distributed cloning workflows and solution queries with 90% faster time to first byte.' },
+    { name: 'WebSockets', icon: 'socket', group: 'frontend', projects: [REALTIME], note: 'Keeps analytics dashboards and notifications up to date the moment something changes.' },
+    { name: 'Python', icon: 'python', group: 'backend', projects: [PLATFORM, LANGUAGE, AGENTS, RAG], note: 'The main language behind my production AI assistants and retrieval pipelines.' },
+    { name: 'FastAPI', icon: 'bolt', group: 'backend', projects: [PLATFORM, LANGUAGE, AGENTS, RAG, CHAT], note: 'Serves my AI agents, from validating requests to streaming answers back as they are written.' },
+    { name: 'LangGraph', icon: 'graph', group: 'ai', projects: [PLATFORM, LANGUAGE, AGENTS, RAG, CHAT], note: 'Orchestrates my agents as graphs with shared state, checkpoints and human approvals.' },
+    { name: 'Claude Agent SDK', icon: 'burst', group: 'ai', projects: [PLATFORM, AGENTS], note: 'Powers specialized agents that plan, call tools and complete multi-step tasks.' },
+    { name: 'Azure', icon: 'azure', group: 'cloud', projects: [AGENTS, RAG, CLONING], note: 'The cloud behind my enterprise work, from storage and messaging to running AI agents.' },
+    { name: '.NET', icon: 'dotnet', group: 'backend', projects: [PLATFORM, CLONING, QUERYING], note: 'Behind distributed cloning workflows and solution queries with 90% faster time to first byte.' },
     { name: 'Redis', icon: 'redis', group: 'data', note: 'Fast in-memory caching that keeps response times low and takes load off the database.' },
 
-    { name: 'MCP', icon: 'plug', group: 'ai', note: 'A standard way to give AI agents safe, reusable access to tools and data.' },
+    { name: 'MCP', icon: 'plug', group: 'ai', projects: [PLATFORM], note: 'Gives AI agents 150+ capabilities through one standard, reusable interface.' },
     { name: 'ChromaDB', icon: 'chroma', group: 'data', projects: [CHAT], note: 'Vector storage that lets a conversational agent find context by meaning.' },
-    { name: 'SQLite', icon: 'feather', group: 'data', projects: [RAG], note: 'FTS5 keyword search and sqlite-vec embeddings side by side, for compact hybrid retrieval.' },
-    { name: 'DeepAgents', icon: 'layers', group: 'ai', projects: [RAG, AGENTS], note: 'Multi-agent orchestration for assistants that split complex work between specialists.' },
-    { name: 'PostgreSQL', icon: 'db', group: 'data', projects: [AGENTS], note: 'Reliable relational storage behind a multi-agent assistant.' },
-    { name: 'AKS', icon: 'helm', group: 'cloud', projects: [AGENTS], note: 'Azure Kubernetes Service, used to run AI agents in the cloud.' },
+    { name: 'SQLite', icon: 'feather', group: 'data', projects: [RAG, AGENTS], note: 'FTS5 keyword search and sqlite-vec embeddings side by side, for compact hybrid retrieval.' },
+    { name: 'DeepAgents', icon: 'layers', group: 'ai', projects: [PLATFORM, AGENTS, RAG], note: 'Multi-agent orchestration for assistants that split complex work between specialists.' },
+    { name: 'PostgreSQL', icon: 'db', group: 'data', projects: [PLATFORM, AGENTS], note: 'Stores agent conversations and checkpoints, so long-running work can be resumed.' },
+    { name: 'AKS', icon: 'helm', group: 'cloud', projects: [PLATFORM, AGENTS], note: 'Azure Kubernetes Service, used to give AI agents their own isolated pods.' },
     { name: 'Service Bus', icon: 'bus', group: 'cloud', projects: [CLONING], note: 'Reliable messaging that drives saga-based, fault-tolerant cloning workflows.' },
-    { name: 'REST APIs', icon: 'api', group: 'backend', projects: [QUERYING], note: 'Scalable APIs that connect microservices and deliver large results with 40% smaller payloads.' },
-    { name: 'SQL', icon: 'sql', group: 'data', projects: [QUERYING], note: 'Querying large solution datasets efficiently, supported by caching and streaming.' }
+    { name: 'REST APIs', icon: 'api', group: 'backend', projects: [QUERYING, GRID], note: 'Scalable APIs that connect microservices and deliver large results with 40% smaller payloads.' },
+    { name: 'SQL', icon: 'sql', group: 'data', projects: [LANGUAGE, QUERYING], note: 'Querying large simulation datasets efficiently, and checking AI-written queries before they run.' }
   ].map((technology) => ({ projects: [], note: '', ...technology }));
 
   const field = find('#stack-field');

@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <!-- Letters drawn as paths so they look the same without the web font -->
-  <g fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 45L20 19l10 26M14 37h12"/>
-    <path d="M53 24c-2-4-5-5-8.500-5-4.500 0-8 2.500-8 6.500 0 8.500 17 4.500 17 13 0 4-3.500 6.500-8.500 6.500-4 0-7.500-1.500-9.500-5.500"/>
-  </g>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2147"/><stop offset="1" stop-color="#090D1C"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#6366F1"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="8" y1="45" x2="56" y2="19"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#A5B4FC"/><stop offset="1" stop-color="#D08BFF"/></linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#tile)" stroke="url(#edge)" stroke-width="3"/>
+  <!-- A and S as one line; the dot is the bar of the A -->
+  <path fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/>
+  <circle cx="19.5" cy="40.5" r="3.2" fill="#fff"/>
 </svg>

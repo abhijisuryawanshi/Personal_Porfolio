@@ -10,35 +10,55 @@
   .modal__box { padding: 2.2rem; }
   .modal .ticks { grid-template-columns: 1fr 1fr; gap: .65rem 1.5rem; }
   .project { padding: 1.7rem; }
-  .stat { padding: 1.5rem; }
+  .portrait { margin-block: 5rem; }
+  .contact__list { grid-template-columns: 1fr 1fr; }
+  .contact__card--wide { grid-column: 1 / -1; }
+  .cta { padding: 2.6rem 3rem; }
+  .entry__toggle { grid-template-columns: auto 1fr auto auto; }
+  .entry__metric { grid-column: 3; grid-row: 1 / span 2; flex-direction: column; align-items: flex-end; margin: 0; text-align: right; }
+  .entry__toggle .entry__chevron { grid-column: 4; }
   .diagram--ingest { grid-template-columns: repeat(3, 1fr); gap: 34px; grid-template-areas: "source process chunk" "publish index embed"; }
 }
 
 /* Phones: shorter cards, so there is less to scroll. Full project features stay in the details view */
 @media (max-width: 599px) {
   .chips { gap: .45rem; }
-  .chip { padding: .42rem .7rem .42rem .55rem; font-size: .88rem; }
+  .chip { padding: .32rem .7rem .32rem .34rem; font-size: .88rem; gap: .5rem; }
+  .chip .icon { width: 28px; height: 28px; padding: 5px; }
   .project .ticks { display: none; }
+  .impact { grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); }
+  .cta__actions, .cta__actions .btn { width: 100%; }
+  /* Experience: text runs under the icon, which keeps the entries short */
+  .timeline { padding-left: 1.7rem; }
+  .timeline__item::before, .timeline__item::after { left: calc(-1.7rem + 2px); }
+  .entry__toggle { gap: .5rem .8rem; padding: 1rem; }
+  .entry .card-badge { grid-row: 1; width: 38px; height: 38px; border-radius: 12px; }
+  .entry .card-badge .icon { width: 19px; height: 19px; }
+  .entry__title { align-self: center; font-size: 1.05rem; }
+  .entry__summary, .entry__metric { grid-column: 1 / -1; margin: 0; }
+  .entry__toggle .entry__chevron { grid-row: 1; }
+  .entry .ticks { padding: 0 1rem 1rem; }
+  .entry__project { margin: 0 1rem 1rem; }
 }
 
 /* Narrow phones */
 @media (max-width: 480px) {
   .hero { padding-bottom: 6rem; }
+  .contact__card { flex-wrap: wrap; }
+  .contact__card .btn { width: 100%; }
   .hero__actions .btn--primary, .hero__actions .btn--ghost { flex: 1 1 100%; }
 }
 
 /* ---------- Tablets ---------- */
 @media (min-width: 768px) {
-  .layers__row { grid-template-columns: 11rem 1fr; gap: 1.2rem; }
   .skills { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .skill-card--wide { grid-column: 1 / -1; }
   .skill-card { padding: 1.8rem; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .awards { grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
   .award { grid-column: span 2; }
-  .footer__grid { grid-template-columns: 1fr auto auto; align-items: center; gap: 2.5rem; }
 
-  .arch__bar, .diagram { padding-inline: 1.8rem; }
+  .arch__bar, .diagram, .arch__stages { padding-inline: 1.8rem; }
+  .demo-preview:not([hidden]) { display: block; }
   .arch__bar { padding-top: 1.6rem; }
   /* Snake layout: left to right, back again, then left to right */
   .diagram--query {
@@ -54,6 +74,7 @@
   .diagram--query [data-node="gateway"], .diagram--query [data-node="orchestrator"] { margin-bottom: 26px; }
   .diagram--query [data-node="llm"], .diagram--query [data-node="citation"], .diagram--query [data-node="stream"] { margin-top: 26px; }
   .inspector { position: static; grid-template-columns: 1fr 1fr; gap: 1.8rem; padding: 1.4rem 1.8rem; border-top-color: var(--line); background: rgba(8, 11, 20, .5); }
+  .ingest-note { position: static; min-height: 0; padding: 1.2rem 1.8rem 1.4rem; border-top-color: var(--line); background: rgba(8, 11, 20, .5); }
   .demo-log { display: block; max-height: 180px; overflow-y: auto; }
   .inspector__run { padding-right: 0; }
   .inspector__note { margin-bottom: .6rem; }
@@ -62,20 +83,25 @@
 /* The first project becomes a wide feature card when nothing is filtered out */
 @media (min-width: 900px) {
   .project.is-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.4rem; padding: 2rem; }
-  .project.is-featured .project__preview { display: grid; align-items: center; margin: 0; }
+  .project.is-featured .project__preview { display: grid; grid-template-rows: 1fr auto; align-items: center; margin: 0; }
   .project.is-featured .project__body { padding-block: .6rem; }
-  .project.is-featured h3 { font-size: 1.75rem; }
+  .project.is-featured h3 { font-size: 1.65rem; }
 }
 .project__body { display: flex; flex-direction: column; flex: 1; }
+
+/* Tablets: three narrow award cards, so the rank badges shrink to fit */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .award h3 strong { padding-inline: .8rem; font-size: 1.6rem; }
+}
 
 /* ---------- Laptops ---------- */
 @media (min-width: 1024px) {
   /* Inline navigation */
-  .menu-toggle { display: none; }
+  .menu-toggle, .nav__icon, .nav__social { display: none; }
   .site-header__inner { gap: 1.5rem; }
   .nav { position: relative; top: auto; flex: 1; flex-direction: row; align-items: center; justify-content: flex-end; height: auto; padding: 0; overflow: visible; background: none; visibility: visible; gap: 1.4rem; }
   .nav__list { display: flex; gap: .3rem; }
-  .nav__link { position: relative; padding: .6rem .85rem; border: 0; font: 500 .95rem/1.4 var(--font-body); }
+  .nav__link { position: relative; padding: .6rem .85rem; border-radius: 11px; font: 500 .95rem/1.4 var(--font-body); }
   .nav__link::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 2px; border-radius: 2px; background: var(--gradient); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
   .nav__link:not(.is-active):hover { color: var(--text); }
   .nav__link:not(.is-active):hover::after { transform: scaleX(1); }
@@ -84,21 +110,14 @@
     border: 1px solid var(--line-strong); border-radius: 11px; background: var(--glass); opacity: 0;
     transition: transform .45s var(--ease), width .45s var(--ease), opacity .3s;
   }
-  .nav__resume { align-self: center; }
+  .nav__resume { align-self: center; min-height: 44px; font-size: .9rem; }
 
   .hero__grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
   .hero { padding-bottom: 4.5rem; }
   .hero__visual { margin-top: 0; }
-  .portrait { width: min(100%, 400px); }
+  .portrait { width: min(64%, 350px); }
   .hero__title { font-size: clamp(2.5rem, 3.75vw, 3.4rem); }
-  .about { grid-template-columns: 1.15fr 1fr; gap: 4.5rem; }
-  .layers__row { grid-template-columns: 9.5rem 1fr; }
-  .stack__details { min-height: 9.5rem; }
-  .stat { min-height: 230px; }
-  .stat__value { font-size: clamp(1.6rem, 2.9vw, 2.7rem); }
-  .skills { grid-template-columns: repeat(3, 1fr); }
-  .skill-card--wide { grid-column: span 2; }
-  .skill-card--wide .chip { padding: .72rem 1.05rem .72rem .85rem; }
+  .stack__details { min-height: 12.7rem; }
   .experience { grid-template-columns: 1fr 1.7fr; gap: 4rem; }
   .experience__intro { position: sticky; top: calc(var(--header-h) + 2.5rem); align-self: start; }
   .contact__grid { grid-template-columns: 1fr 1.05fr; gap: 4.5rem; align-items: center; }
@@ -113,6 +132,11 @@
   .diagram--ingest .node { flex-direction: column; align-items: flex-start; min-height: 92px; }
 }
 
+/* Wide award cards have a free right column, so the emblem sits in its middle */
+@media (min-width: 1200px) {
+  .award__emblem { top: 0; bottom: 0; right: 1.8rem; margin-block: auto; width: 128px; }
+}
+
 /* Small laptops: seven menu links need tighter spacing */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .site-header__inner, .nav { gap: .9rem; }
@@ -121,23 +145,60 @@
   .nav__link::after { left: .62rem; right: .62rem; }
 }
 
+/* Skills on tablets and small laptops: cards of similar length sit side by side */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .skill-card[data-category="ai"], .skill-card[data-category="architecture"] { grid-column: 1 / -1; }
+  .skill-card[data-category="frontend"], .skill-card[data-category="cloud"] { order: 1; }
+  .skill-card[data-category="backend"], .skill-card[data-category="database"] { order: 2; }
+  .skill-card[data-category="architecture"] { order: 3; }
+}
+
+/* Skills on desktops: two thirds and one third, then even halves */
+@media (min-width: 1200px) {
+  .skills { grid-template-columns: repeat(6, 1fr); }
+  .skill-card { grid-column: span 3; }
+  .skill-card:first-child { grid-column: span 4; }
+  .skill-card:nth-child(2) { grid-column: span 2; }
+}
+
 /* A filtered-to one result should not stretch oddly */
 @media (min-width: 768px) {
   .skills.is-filtered { grid-template-columns: 1fr; }
-  .skills.is-filtered .skill-card { grid-column: 1; }
-  .skills.is-filtered .chip { padding: .8rem 1.1rem .8rem .9rem; font-size: 1rem; }
+  .skills.is-filtered .skill-card.card { grid-column: 1; }
+  .skills.is-filtered .chip { padding: .55rem 1.15rem .55rem .55rem; font-size: 1rem; }
 }
 
 /* ---------- Short laptop screens: keep the hero in one view ---------- */
 @media (min-width: 1024px) and (max-height: 800px) {
-  .portrait { width: min(100%, 330px); }
-  .hero__actions, .hero__meta { margin-top: var(--space-4); }
+  .hero__title, .hero__role, .hero__text { margin-top: 1rem; }
+  .hero__tags { margin-top: 1.4rem; }
+  .hero__actions, .hero__meta { margin-top: 1.75rem; }
 }
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .backdrop, .cursor-glow, .loader, .aurora, .stack, .scroll-cue, .back-to-top, .filters, .arch, .form { display: none !important; }
-  .js [data-reveal], .js .hero-in, .js .photo--hero, .js .portrait .availability { opacity: 1 !important; }
+  .site-header, .backdrop, .cursor-glow, .loader, .aurora, .stack, .scroll-cue, .sphere, .back-to-top, .filters, .arch, .form, .cta { display: none !important; }
+  .js [data-reveal], .js .hero-in, .js .photo--hero { opacity: 1 !important; }
   .lead-word { opacity: 1 !important; }
+  .section__title { filter: none; }
+  .projects.is-collapsed .is-extra { display: flex; }
+  .projects__more { display: none; }
+  .js .section__title::after { scale: 1; }
   .js .entry__panel { grid-template-rows: 1fr; visibility: visible; }
+}
+
+/* Smallest phones: keeps the copyright clear of the back-to-top button */
+@media (max-width: 359px) {
+  .footer__legal { font-size: .78rem; }
+}
+
+/* Phones: at most three project buttons per technology, so the page below barely moves as tiles change */
+@media (max-width: 767px) {
+  .stack__projects > :nth-child(n + 4) { display: none; }
+  .stack__details { min-height: 19rem; }
+}
+
+/* Phone menu: the current page is highlighted */
+@media not all and (min-width: 1024px) {
+  .nav__link.is-active { background: var(--glass); box-shadow: inset 0 0 0 1px var(--line-strong); }
 }

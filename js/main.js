@@ -363,6 +363,13 @@ window.Portfolio = (function () {
       field.addEventListener('input', () => { if (field.hasAttribute('aria-invalid')) validate(field); });
     });
 
+    // Tells the paper plane (animations.js) how many fields are filled in correctly
+    const reportProgress = () => form.dispatchEvent(new CustomEvent('formprogress', {
+      detail: { done: fields.filter((field) => !getError(field)).length, total: fields.length }
+    }));
+    form.addEventListener('input', reportProgress);
+    addEventListener('pageshow', reportProgress); // browsers may restore typed text
+
     async function sendToEndpoint(data) {
       submit.disabled = true;
       setStatus('Sending…');
@@ -374,6 +381,8 @@ window.Portfolio = (function () {
         });
         if (!response.ok) throw new Error(`Form service answered ${response.status}`);
         form.reset();
+        form.dispatchEvent(new CustomEvent('messagesent'));
+        reportProgress();
         setStatus("Message sent. I'll reply by email.", 'success');
       } catch (error) {
         setStatus("The message couldn't be sent. Check your connection and try again, or email me directly.", 'error');
@@ -385,6 +394,7 @@ window.Portfolio = (function () {
     function openEmailApp({ name, email, subject, message }) {
       const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
       location.href = `mailto:${config.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      form.dispatchEvent(new CustomEvent('messagesent'));
       setStatus('Your email app should now be open with this message. It is not sent until you press send there. If nothing opened, copy the email address instead.');
     }
 

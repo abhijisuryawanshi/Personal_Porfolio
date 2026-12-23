@@ -8,18 +8,18 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const QUERY_NODES = [
-    { id: 'query', icon: 'user', label: 'User Query', text: 'A question typed in plain language, sent along with the conversation so far.' },
-    { id: 'gateway', icon: 'bolt', label: 'FastAPI Gateway', text: 'Receives and validates the request, then opens the stream that will carry the answer back.' },
-    { id: 'orchestrator', icon: 'graph', label: 'LangGraph Orchestrator', text: 'Runs the assistant as a graph of steps with shared state, deciding which step comes next.' },
-    { id: 'intent', icon: 'split', label: 'Intent Classification', text: 'Works out what kind of question this is, so the right path handles it.' },
-    { id: 'hybrid', icon: 'merge', label: 'Hybrid Retrieval', text: 'Sends the question to keyword search and vector search at the same time.' },
-    { id: 'bm25', icon: 'doc', label: 'BM25 Search', text: 'Keyword ranking through SQLite FTS5. Strong on exact terms, names and error codes.' },
-    { id: 'vector', icon: 'vector', label: 'Vector Search', text: 'Similarity search through sqlite-vec. Finds passages that mean the same thing in different words.' },
-    { id: 'rrf', icon: 'bars', label: 'Reciprocal Rank Fusion', text: 'Merges both result lists by rank position, so scores on different scales never need to be compared.' },
-    { id: 'context', icon: 'layers', label: 'Context Preparation', text: 'Selects the best passages and arranges them, with their sources, to fit the model\'s context.' },
-    { id: 'llm', icon: 'burst', label: 'LLM Response Generation', text: 'Writes an answer from the prepared context and marks which source supports each claim.' },
-    { id: 'citation', icon: 'eval', label: 'Citation Validation', text: 'Checks that every citation points to a passage that was actually retrieved.' },
-    { id: 'stream', icon: 'sse', label: 'Streaming Response', text: 'Delivers the answer over Server-Sent Events, so reading can start right away.' }
+    { id: 'query', stage: 'ask', icon: 'user', label: 'User Query', text: 'A question typed in plain language, sent along with the conversation so far.' },
+    { id: 'gateway', stage: 'ask', icon: 'bolt', label: 'FastAPI Gateway', text: 'Receives and validates the request, then opens the stream that will carry the answer back.' },
+    { id: 'orchestrator', stage: 'plan', icon: 'graph', label: 'LangGraph Orchestrator', text: 'Runs the assistant as a graph of steps with shared state, deciding which step comes next.' },
+    { id: 'intent', stage: 'plan', icon: 'split', label: 'Intent Classification', text: 'Works out what kind of question this is, so the right path handles it.' },
+    { id: 'hybrid', stage: 'search', icon: 'merge', label: 'Hybrid Retrieval', text: 'Sends the question to keyword search and vector search at the same time.' },
+    { id: 'bm25', stage: 'search', icon: 'doc', label: 'BM25 Search', text: 'Keyword ranking through SQLite FTS5. Strong on exact terms, names and error codes.' },
+    { id: 'vector', stage: 'search', icon: 'vector', label: 'Vector Search', text: 'Similarity search through sqlite-vec. Finds passages that mean the same thing in different words.' },
+    { id: 'rrf', stage: 'search', icon: 'bars', label: 'Reciprocal Rank Fusion', text: 'Merges both result lists by rank position, so scores on different scales never need to be compared.' },
+    { id: 'context', stage: 'write', icon: 'layers', label: 'Context Preparation', text: 'Selects the best passages and arranges them, with their sources, to fit the model\'s context.' },
+    { id: 'llm', stage: 'write', icon: 'burst', label: 'LLM Response Generation', text: 'Writes an answer from the prepared context and marks which source supports each claim.' },
+    { id: 'citation', stage: 'check', icon: 'eval', label: 'Citation Validation', text: 'Checks that every citation points to a passage that was actually retrieved.' },
+    { id: 'stream', stage: 'check', icon: 'sse', label: 'Streaming Response', text: 'Delivers the answer over Server-Sent Events, so reading can start right away.' }
   ];
   const QUERY_EDGES = [
     ['query', 'gateway'], ['gateway', 'orchestrator'], ['orchestrator', 'intent'], ['intent', 'hybrid'],
@@ -28,12 +28,12 @@
   ];
 
   const INGEST_NODES = [
-    { id: 'source', icon: 'cube', label: 'GitBook API / Azure Blob Storage', text: 'The documentation sources the assistant is allowed to answer from.' },
-    { id: 'process', icon: 'doc', label: 'Document Processing', text: 'Cleans each document and keeps the structure and metadata needed for citations.' },
-    { id: 'chunk', icon: 'scissors', label: 'Chunking', text: 'Splits documents into passages small enough to retrieve precisely.' },
-    { id: 'embed', icon: 'vector', label: 'Embedding Generation', text: 'Turns each passage into a vector that captures its meaning.' },
-    { id: 'index', icon: 'db', label: 'SQLite FTS5 + Vector Index', text: 'Stores keyword and vector indexes side by side for hybrid retrieval.' },
-    { id: 'publish', icon: 'tag', label: 'Versioned Index Publishing', text: 'Publishes each finished index as a version, so the assistant can move to it cleanly.' }
+    { id: 'source', stage: 'ask', icon: 'cube', label: 'GitBook API / Azure Blob Storage', text: 'The documentation sources the assistant is allowed to answer from.' },
+    { id: 'process', stage: 'plan', icon: 'doc', label: 'Document Processing', text: 'Cleans each document and keeps the structure and metadata needed for citations.' },
+    { id: 'chunk', stage: 'plan', icon: 'scissors', label: 'Chunking', text: 'Splits documents into passages small enough to retrieve precisely.' },
+    { id: 'embed', stage: 'search', icon: 'vector', label: 'Embedding Generation', text: 'Turns each passage into a vector that captures its meaning.' },
+    { id: 'index', stage: 'search', icon: 'db', label: 'SQLite FTS5 + Vector Index', text: 'Stores keyword and vector indexes side by side for hybrid retrieval.' },
+    { id: 'publish', stage: 'check', icon: 'tag', label: 'Versioned Index Publishing', text: 'Publishes each finished index as a version, so the assistant can move to it cleanly.' }
   ];
   const INGEST_EDGES = [['source', 'process'], ['process', 'chunk'], ['chunk', 'embed'], ['embed', 'index'], ['index', 'publish']];
 
@@ -44,7 +44,7 @@
 
   /* ---------- Diagram ---------- */
   function createDiagram(stage, nodes, edges) {
-    stage.innerHTML = nodes.map((node) => `<button class="node" type="button" data-node="${node.id}" style="grid-area:${node.id}" aria-pressed="false">${icon(node.icon)}<span>${escapeHtml(node.label)}</span></button>`).join('');
+    stage.innerHTML = nodes.map((node) => `<button class="node" type="button" data-node="${node.id}" data-stage="${node.stage}" style="grid-area:${node.id}" aria-pressed="false">${icon(node.icon)}<span>${escapeHtml(node.label)}</span></button>`).join('');
 
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('class', 'diagram__edges');
@@ -100,32 +100,37 @@
   createDiagram(ingestStage, INGEST_NODES, INGEST_EDGES);
 
   /* ---------- Inspector ---------- */
-  const title = find('#inspector-title');
-  const text = find('#inspector-text');
-  const inspectorNode = find('#inspector-node');
-  const allNodes = [...QUERY_NODES, ...INGEST_NODES];
+  // Each pipeline has its own details panel, so they stay next to the selected step
+  const PANELS = [
+    { nodes: QUERY_NODES, stage: queryStage, panel: find('#inspector-node') },
+    { nodes: INGEST_NODES, stage: ingestStage, panel: find('#ingest-note') }
+  ];
 
+  // Shows a step's details and returns the panel they appear in
   function inspect(id) {
-    const node = allNodes.find((item) => item.id === id);
-    if (!node) return;
-    title.textContent = node.label;
-    text.textContent = node.text;
-    findAll('.node', arch).forEach((element) => element.setAttribute('aria-pressed', String(element.dataset.node === id)));
+    const { nodes, stage, panel } = PANELS.find((item) => item.nodes.some((node) => node.id === id));
+    const node = nodes.find((item) => item.id === id);
+    find('h4', panel).textContent = node.label;
+    find('p', panel).textContent = node.text;
+    findAll('.node', stage).forEach((element) => element.setAttribute('aria-pressed', String(element.dataset.node === id)));
+    return panel;
   }
   arch.addEventListener('click', (event) => {
     const node = event.target.closest('.node');
     if (!node) return;
-    inspect(node.dataset.node);
+    const panel = inspect(node.dataset.node);
     // On tablets the details panel can be off screen
-    const box = inspectorNode.getBoundingClientRect();
-    if (box.top < 70 || box.bottom > innerHeight) inspectorNode.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    const box = panel.getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight) panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
   inspect('query');
+  inspect('source');
 
   /* ---------- Demo: a scripted run, no network calls ---------- */
   const runButton = find('#run-demo');
   const log = find('#demo-log');
   const answer = find('#demo-answer');
+  const preview = find('#demo-preview'); // sample question shown until the demo runs
   if (!runButton || !log || !answer) return;
 
   // Sample rankings. The fusion scores in the log are really computed from them.
@@ -164,6 +169,7 @@
 
   function resetDemo() {
     log.replaceChildren();
+    if (preview) preview.hidden = false;
     answer.hidden = true;
     answer.textContent = '';
     findAll('.pulse', queryDiagram.svg).forEach((pulse) => pulse.remove());
@@ -223,6 +229,7 @@
   async function runDemo() {
     const runId = ++currentRun;
     resetDemo();
+    if (preview) preview.hidden = true;
     setButton('Stop', 'stop');
 
     for (const stage of STAGES) {

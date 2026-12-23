@@ -1,2057 +1,905 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- SEO. Search engines and link previews read these directly, so update them here if your name or job in js/config.js changes -->
-    <title>
-      Abhijit Suryawanshi | Software Engineer, Full-Stack and Agentic AI
-    </title>
-    <meta
-      name="description"
-      content="Abhijit Suryawanshi is a Software Engineer specializing in full-stack development, scalable backend systems and production-grade Agentic AI with Java, Python, Spring Boot, FastAPI, LangGraph, React and Vue.js."
-    />
-    <meta name="author" content="Abhijit Suryawanshi" />
-    <meta name="robots" content="index, follow" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#080B14" />
+  <!-- SEO. Search engines and link previews read these directly, so update them here if your name or job in js/config.js changes -->
+  <title>Abhijit Suryawanshi | Software Engineer, Full-Stack and Agentic AI</title>
+  <meta name="description" content="Abhijit Suryawanshi is a Software Engineer specializing in full-stack development, scalable backend systems and production-grade Agentic AI with Java, Python, Spring Boot, FastAPI, LangGraph, React and Vue.js.">
+  <meta name="author" content="Abhijit Suryawanshi">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080B14">
 
-    <!-- Open Graph / social sharing. scripts/build.mjs adds the full site address when publishing. -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Abhijit Suryawanshi | Software Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Building scalable software and intelligent AI systems."
-    />
-    <meta property="og:image" content="assets/images/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Abhijit Suryawanshi, Software Engineer. Building scalable software and intelligent AI systems."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
+  <!-- Open Graph / social sharing. scripts/build.mjs adds the full site address when publishing. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abhijit Suryawanshi | Software Engineer">
+  <meta property="og:description" content="Building scalable software and intelligent AI systems.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abhijit Suryawanshi, Software Engineer. Building scalable software and intelligent AI systems.">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icons/favicon.svg?v=3" type="image/svg+xml">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap"
-    />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700;800&display=swap">
 
-    <!-- The ?v= numbers make browsers fetch new versions. scripts/build.mjs updates them when publishing -->
-    <!-- theme.js runs before first paint so the saved theme never flashes -->
-    <script src="js/theme.js?v=10"></script>
+  <!-- The ?v= numbers make browsers fetch new versions. scripts/build.mjs updates them when publishing -->
+  <!-- theme.js runs before first paint so the saved theme never flashes -->
+  <script src="js/theme.js?v=10"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=10" />
-    <link rel="stylesheet" href="css/animations.css?v=10" />
-    <link rel="stylesheet" href="css/responsive.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=59">
+  <link rel="stylesheet" href="css/animations.css?v=41">
+  <link rel="stylesheet" href="css/responsive.css?v=40">
 
-    <!-- Classic deferred scripts (not ES modules) so the site also works when index.html is opened directly from disk -->
-    <script src="js/config.js?v=10" defer></script>
-    <script src="js/main.js?v=10" defer></script>
-    <script src="js/projects.js?v=10" defer></script>
-    <script src="js/stack.js?v=10" defer></script>
-    <script src="js/architecture.js?v=10" defer></script>
-    <script src="js/animations.js?v=10" defer></script>
+  <!-- Classic deferred scripts (not ES modules) so the site also works when index.html is opened directly from disk -->
+  <script src="js/config.js?v=16" defer></script>
+  <script src="js/main.js?v=17" defer></script>
+  <script src="js/projects.js?v=16" defer></script>
+  <script src="js/previews.js?v=7" defer></script>
+  <script src="js/stack.js?v=15" defer></script>
+  <script src="js/architecture.js?v=12" defer></script>
+  <script src="js/animations.js?v=26" defer></script>
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Abhijit Suryawanshi",
-        "jobTitle": "Software Engineer",
-        "worksFor": { "@type": "Organization", "name": "Energy Exemplar" },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bangalore",
-          "addressCountry": "IN"
-        },
-        "knowsAbout": [
-          "Full-Stack Development",
-          "Backend Engineering",
-          "Agentic AI",
-          "Retrieval-Augmented Generation",
-          "Distributed Systems"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <!-- Icon sprite. Use any icon with <svg class="icon"><use href="#i-NAME"/></svg> -->
-    <svg class="sprite" aria-hidden="true" focusable="false">
-      <symbol id="i-react" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="1.6" />
-        <ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(0 12 12)" />
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="10"
-          ry="3.9"
-          transform="rotate(60 12 12)"
-        />
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="10"
-          ry="3.9"
-          transform="rotate(120 12 12)"
-        />
-      </symbol>
-      <symbol id="i-vue" viewBox="0 0 24 24">
-        <path d="M2 4h4.5L12 13.8 17.5 4H22L12 21z" />
-        <path d="M9 4l3 5.2L15 4" />
-      </symbol>
-      <symbol id="i-js" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="3" />
-        <text
-          x="12"
-          y="17.5"
-          text-anchor="middle"
-          font-size="9"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          JS
-        </text>
-      </symbol>
-      <symbol id="i-ts" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="3" />
-        <text
-          x="12"
-          y="17.5"
-          text-anchor="middle"
-          font-size="9"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          TS
-        </text>
-      </symbol>
-      <symbol id="i-html" viewBox="0 0 24 24">
-        <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5z" />
-        <path d="M15.8 7.5H8.2l.4 4.3h6.8l-.4 4L12 17l-3-1.2-.1-1.3" />
-      </symbol>
-      <symbol id="i-css" viewBox="0 0 24 24">
-        <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5z" />
-        <path d="M8.2 7.5h7.6l-.4 4.3H9M15.4 11.8l-.4 4L12 17l-3-1.2-.1-1.3" />
-      </symbol>
-      <symbol id="i-socket" viewBox="0 0 24 24">
-        <path d="M3 9h17l-4-4M21 15H4l4 4" />
-      </symbol>
-      <symbol id="i-sse" viewBox="0 0 24 24">
-        <path d="M4 6h9M4 12h16M16 8l4 4-4 4M4 18h9" />
-      </symbol>
-      <symbol id="i-java" viewBox="0 0 24 24">
-        <path
-          d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 12h1.5a2.2 2.2 0 0 1 0 4.4H16M4 22h13M9 8C7.8 6.5 10 5 9 3M13 8c-1.2-1.5 1-3 0-5"
-        />
-      </symbol>
-      <symbol id="i-spring" viewBox="0 0 24 24">
-        <path
-          d="M20 3c1.5 10-3 16-10 16-4 0-6.5-3-5.5-6.5C6 7 14 9 20 3zM4 21c2-5 6-8 11-10"
-        />
-      </symbol>
-      <symbol id="i-python" viewBox="0 0 24 24">
-        <path
-          d="M12 12H9.5A2.5 2.5 0 0 0 7 14.5V16H5.5C4 16 3 14.5 3 12s1-4 2.5-4H12M7.5 8V5.5C7.5 4 9 3 12 3s4.5 1 4.5 2.5v4A2.5 2.5 0 0 1 14 12h-2"
-        />
-        <path
-          d="M12 12H9.5A2.5 2.5 0 0 0 7 14.5V16H5.5C4 16 3 14.5 3 12s1-4 2.5-4H12M7.5 8V5.5C7.5 4 9 3 12 3s4.5 1 4.5 2.5v4A2.5 2.5 0 0 1 14 12h-2"
-          transform="rotate(180 12 12)"
-        />
-      </symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M13 5.5l-5 7.5h4l-1 5.5 5-7.5h-4z" />
-      </symbol>
-      <symbol id="i-node" viewBox="0 0 24 24">
-        <path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z" />
-        <text
-          x="12"
-          y="14.8"
-          text-anchor="middle"
-          font-size="7.5"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          JS
-        </text>
-      </symbol>
-      <symbol id="i-express" viewBox="0 0 24 24">
-        <rect x="2.5" y="5" width="19" height="14" rx="3" />
-        <text
-          x="12"
-          y="15.3"
-          text-anchor="middle"
-          font-size="10"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          ex
-        </text>
-      </symbol>
-      <symbol id="i-dotnet" viewBox="0 0 24 24">
-        <rect x="2" y="5" width="20" height="14" rx="3" />
-        <text
-          x="12"
-          y="14.5"
-          text-anchor="middle"
-          font-size="6.8"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          .NET
-        </text>
-      </symbol>
-      <symbol id="i-api" viewBox="0 0 24 24">
-        <path
-          d="M8 4C4.5 4 7 11 3.5 12 7 13 4.5 20 8 20M16 4c3.5 0 1 7 4.5 8-3.5 1-1 8-4.5 8M9.5 12h.01M12 12h.01M14.5 12h.01"
-        />
-      </symbol>
-      <symbol id="i-services" viewBox="0 0 24 24">
-        <rect x="9" y="2.5" width="6" height="6" rx="1.5" />
-        <rect x="2.5" y="15.5" width="6" height="6" rx="1.5" />
-        <rect x="15.5" y="15.5" width="6" height="6" rx="1.5" />
-        <path d="M12 8.5V12M5.5 15.5V12h13v3.5" />
-      </symbol>
-      <symbol id="i-graph" viewBox="0 0 24 24">
-        <circle cx="5" cy="12" r="2.5" />
-        <circle cx="12" cy="5" r="2.5" />
-        <circle cx="12" cy="19" r="2.5" />
-        <circle cx="19" cy="12" r="2.5" />
-        <path
-          d="M6.8 10.2l3.4-3.4M13.8 6.8l3.4 3.4M17.2 13.8l-3.4 3.4M10.2 17.2l-3.4-3.4"
-        />
-      </symbol>
-      <symbol id="i-chain" viewBox="0 0 24 24">
-        <path
-          d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4L11.5 6M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.4"
-        />
-      </symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24">
-        <path
-          d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"
-        />
-      </symbol>
-      <symbol id="i-burst" viewBox="0 0 24 24">
-        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
-      </symbol>
-      <symbol id="i-rag" viewBox="0 0 24 24">
-        <path
-          d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2M8 8h4M8 12h2.5"
-        />
-        <circle cx="15.5" cy="15.5" r="3.5" />
-        <path d="M18 18l3 3" />
-      </symbol>
-      <symbol id="i-plug" viewBox="0 0 24 24">
-        <path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5" />
-      </symbol>
-      <symbol id="i-agents" viewBox="0 0 24 24">
-        <rect x="8" y="3" width="8" height="6.5" rx="2" />
-        <rect x="2" y="14.5" width="8" height="6.5" rx="2" />
-        <rect x="14" y="14.5" width="8" height="6.5" rx="2" />
-        <path d="M12 9.5v2.5M6 14.5V12h12v2.5M11 6.2h.01M13.5 6.2h.01" />
-      </symbol>
-      <symbol id="i-wrench" viewBox="0 0 24 24">
-        <path
-          d="M14.7 6.3a4.5 4.5 0 0 1 5.8-1.3l-3 3 .5 2 2 .5 1.5-1.5a4.8 4.8 0 0 1-6.7 4.7L8 20.5a2.5 2.5 0 0 1-3.5-3.5l6.8-6.8a4.8 4.8 0 0 1 3.4-3.9z"
-        />
-      </symbol>
-      <symbol id="i-prompt" viewBox="0 0 24 24">
-        <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
-        <path d="M7 9l3 3-3 3M13 15h4" />
-      </symbol>
-      <symbol id="i-eval" viewBox="0 0 24 24">
-        <path
-          d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M8.5 14l2.5 2.5 4.5-5"
-        />
-        <rect x="9" y="2.5" width="6" height="3.5" rx="1" />
-      </symbol>
-      <symbol id="i-merge" viewBox="0 0 24 24">
-        <path d="M3 5h3c5 0 5 7 10 7h5M3 19h3c5 0 5-7 10-7M18 9l3 3-3 3" />
-      </symbol>
-      <symbol id="i-vector" viewBox="0 0 24 24">
-        <path d="M4 3v17h17M4 20L15 9M10.5 9H15v4.5" />
-        <circle cx="19" cy="5" r="1.3" />
-        <circle cx="9" cy="6" r="1.3" />
-      </symbol>
-      <symbol id="i-db" viewBox="0 0 24 24">
-        <path
-          d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
-        />
-      </symbol>
-      <symbol id="i-sql" viewBox="0 0 24 24">
-        <path
-          d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"
-        />
-        <text
-          x="12"
-          y="16.5"
-          text-anchor="middle"
-          font-size="6.5"
-          font-weight="700"
-          fill="currentColor"
-          stroke="none"
-          font-family="Sora,Inter,sans-serif"
-        >
-          SQL
-        </text>
-      </symbol>
-      <symbol id="i-feather" viewBox="0 0 24 24">
-        <path
-          d="M20 4c-7-2-14 4-14 13v1M20 4c0 8-4 12-14 13M6 18l-2 3M10 13l5-4"
-        />
-      </symbol>
-      <symbol id="i-redis" viewBox="0 0 24 24">
-        <path
-          d="M12 3l9 3.5-9 3.5-9-3.5zM3 6.5V11l9 3.5 9-3.5V6.5M3 11v5l9 3.5 9-3.5v-5"
-        />
-      </symbol>
-      <symbol id="i-table" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M3 9.5h18M3 14.7h18M9.5 9.5V20" />
-      </symbol>
-      <symbol id="i-chroma" viewBox="0 0 24 24">
-        <circle cx="9" cy="12" r="6" />
-        <circle cx="15" cy="12" r="6" />
-      </symbol>
-      <symbol id="i-duck" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <circle cx="10" cy="12" r="3.5" />
-        <path d="M16 12h2.5" />
-      </symbol>
-      <symbol id="i-azure" viewBox="0 0 24 24">
-        <path d="M9.5 4L3 18h5L14 5zM14.5 6.5L11.5 14l5 4L8 20h13z" />
-      </symbol>
-      <symbol id="i-helm" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="6" />
-        <circle cx="12" cy="12" r="1.5" />
-        <path
-          d="M12 2v8.5M12 13.5V22M2 12h8.5M13.5 12H22M5 5l5.9 5.9M13.1 13.1L19 19M19 5l-5.9 5.9M10.9 13.1L5 19"
-        />
-      </symbol>
-      <symbol id="i-bus" viewBox="0 0 24 24">
-        <rect x="2" y="6" width="6" height="5" rx="1" />
-        <rect x="9.5" y="6" width="6" height="5" rx="1" />
-        <path d="M2 15.5h18M17 12.5l3.5 3-3.5 3M18.5 8.5H22" />
-      </symbol>
-      <symbol id="i-cube" viewBox="0 0 24 24">
-        <path
-          d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5"
-        />
-      </symbol>
-      <symbol id="i-docker" viewBox="0 0 24 24">
-        <path
-          d="M2 12h18c1 0 2-.5 2.5-1.5M2 12c0 5 3 8 8 8s8.5-3 10-8M5 12V9h9v3M8 12V6h3v6M11 9V6M14 9v3M14 9h3v3"
-        />
-      </symbol>
-      <symbol id="i-git" viewBox="0 0 24 24">
-        <circle cx="6" cy="5" r="2.3" />
-        <circle cx="6" cy="19" r="2.3" />
-        <circle cx="18" cy="8" r="2.3" />
-        <path d="M6 7.3v9.4M18 10.3c0 4-6 3-11.5 6.7" />
-      </symbol>
-      <symbol id="i-github" viewBox="0 0 24 24">
-        <path
-          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-        />
-      </symbol>
-      <symbol id="i-loop" viewBox="0 0 24 24">
-        <path
-          d="M18.2 8c5 0 5 8 0 8-4.5 0-7.9-8-12.4-8-5 0-5 8 0 8 4.5 0 7.9-8 12.4-8z"
-        />
-      </symbol>
-      <symbol id="i-pulse" viewBox="0 0 24 24">
-        <path d="M22 12h-4l-3 8L9 4l-3 8H2" />
-      </symbol>
-      <symbol id="i-blueprint" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M3 9h7v12M10 14h11M14 3v5" />
-      </symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M2.5 12h19M12 2.5c5 5 5 14 0 19M12 2.5c-5 5-5 14 0 19" />
-      </symbol>
-      <symbol id="i-radio" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="2" />
-        <path
-          d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19a10 10 0 0 1 0-14M19.1 5a10 10 0 0 1 0 14"
-        />
-      </symbol>
-      <symbol id="i-kafka" viewBox="0 0 24 24">
-        <circle cx="9" cy="12" r="2.8" />
-        <circle cx="9" cy="4.5" r="2" />
-        <circle cx="9" cy="19.5" r="2" />
-        <circle cx="17" cy="8" r="2" />
-        <circle cx="17" cy="16" r="2" />
-        <path d="M9 6.5v2.7M9 14.8v2.7M11.5 10.7l3.7-1.8M11.5 13.3l3.7 1.8" />
-      </symbol>
-      <symbol id="i-saga" viewBox="0 0 24 24">
-        <path
-          d="M4 5h9a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h11M16 16l3 3-3 3"
-        />
-        <circle cx="4" cy="5" r="1.5" />
-      </symbol>
-      <symbol id="i-cache" viewBox="0 0 24 24">
-        <path
-          d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"
-        />
-        <path d="M13 11l-3 4h4l-3 4" />
-      </symbol>
-      <symbol id="i-async" viewBox="0 0 24 24">
-        <path
-          d="M20 11A8 8 0 0 0 5.5 7.5L3 10M3 4v6h6M4 13a8 8 0 0 0 14.5 3.5L21 14M21 20v-6h-6"
-        />
-      </symbol>
-      <symbol id="i-shapes" viewBox="0 0 24 24">
-        <path d="M12 2.5l4.5 7.5h-9z" />
-        <rect x="3" y="14" width="7.5" height="7.5" rx="1" />
-        <circle cx="17.3" cy="17.7" r="3.8" />
-      </symbol>
-      <symbol id="i-window" viewBox="0 0 24 24">
-        <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
-        <path d="M2.5 9h19M6 6.5h.01M8.5 6.5h.01" />
-      </symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24">
-        <path
-          d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
-        />
-        <circle cx="4" cy="4" r="2" />
-      </symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24">
-        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-        <path d="M3 7l9 6 9-6" />
-      </symbol>
-      <symbol id="i-leetcode" viewBox="0 0 24 24">
-        <path
-          d="M15 3L6 12a3 3 0 0 0 0 4.2l3 3a3 3 0 0 0 4.2 0L16 16.5M8 9.8L10 8a3 3 0 0 1 4 0l2 2M10.5 13H20"
-        />
-      </symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24">
-        <path
-          d="M12 21.5c5-5 7.5-8.5 7.5-12a7.5 7.5 0 0 0-15 0c0 3.5 2.5 7 7.5 12z"
-        />
-        <circle cx="12" cy="9.5" r="2.7" />
-      </symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" rx="2" />
-        <path
-          d="M4.5 16A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5"
-        />
-      </symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"
-        />
-      </symbol>
-      <symbol id="i-moon" viewBox="0 0 24 24">
-        <path d="M20.5 14A8.5 8.5 0 1 1 10 3.5 7 7 0 0 0 20.5 14z" />
-      </symbol>
-      <symbol id="i-up" viewBox="0 0 24 24">
-        <path d="M12 20V4M5 11l7-7 7 7" />
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M4 12h16M13 5l7 7-7 7" />
-      </symbol>
-      <symbol id="i-external" viewBox="0 0 24 24">
-        <path d="M7 17L17 7M8 7h9v9" />
-      </symbol>
-      <symbol id="i-download" viewBox="0 0 24 24">
-        <path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16" />
-      </symbol>
-      <symbol id="i-close" viewBox="0 0 24 24">
-        <path d="M5 5l14 14M19 5L5 19" />
-      </symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24">
-        <path d="M5 9l7 7 7-7" />
-      </symbol>
-      <symbol id="i-play" viewBox="0 0 24 24">
-        <path d="M7 4l13 8-13 8z" fill="currentColor" />
-      </symbol>
-      <symbol id="i-stop" viewBox="0 0 24 24">
-        <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
-      </symbol>
-      <symbol id="i-bars" viewBox="0 0 24 24">
-        <path d="M5 21v-7M12 21V9M19 21V3" />
-      </symbol>
-      <symbol id="i-user" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" />
-      </symbol>
-      <symbol id="i-split" viewBox="0 0 24 24">
-        <path d="M3 12h5M8 12l6-7h7M8 12l6 7h7M18 2l3 3-3 3M18 16l3 3-3 3" />
-      </symbol>
-      <symbol id="i-scissors" viewBox="0 0 24 24">
-        <circle cx="6" cy="6" r="2.5" />
-        <circle cx="6" cy="18" r="2.5" />
-        <path d="M8 7.5L20 17M8 16.5L20 7" />
-      </symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24">
-        <path
-          d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5V8.5h6M8 13h8M8 17h5"
-        />
-      </symbol>
-      <symbol id="i-tag" viewBox="0 0 24 24">
-        <path d="M3 3h9l9 9-9 9-9-9zM7.5 7.5h.01" />
-      </symbol>
-    </svg>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhijit Suryawanshi",
+    "jobTitle": "Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Energy Exemplar" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN" },
+    "knowsAbout": ["Full-Stack Development", "Backend Engineering", "Agentic AI", "Retrieval-Augmented Generation", "Distributed Systems"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Icon sprite. Use any icon with <svg class="icon"><use href="#i-NAME"/></svg> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-react" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="i-vue" viewBox="0 0 24 24"><path d="M2 4h4.5L12 13.8 17.5 4H22L12 21z"/><path d="M9 4l3 5.2L15 4"/></symbol>
+    <symbol id="i-js" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="17.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">JS</text></symbol>
+    <symbol id="i-ts" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="17.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">TS</text></symbol>
+    <symbol id="i-html" viewBox="0 0 24 24"><path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5z"/><path d="M15.8 7.5H8.2l.4 4.3h6.8l-.4 4L12 17l-3-1.2-.1-1.3"/></symbol>
+    <symbol id="i-css" viewBox="0 0 24 24"><path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5z"/><path d="M8.2 7.5h7.6l-.4 4.3H9M15.4 11.8l-.4 4L12 17l-3-1.2-.1-1.3"/></symbol>
+    <symbol id="i-socket" viewBox="0 0 24 24"><path d="M3 9h17l-4-4M21 15H4l4 4"/></symbol>
+    <symbol id="i-sse" viewBox="0 0 24 24"><path d="M4 6h9M4 12h16M16 8l4 4-4 4M4 18h9"/></symbol>
+    <symbol id="i-java" viewBox="0 0 24 24"><path d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 12h1.5a2.2 2.2 0 0 1 0 4.4H16M4 22h13M9 8C7.8 6.5 10 5 9 3M13 8c-1.2-1.5 1-3 0-5"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M20 3c1.5 10-3 16-10 16-4 0-6.5-3-5.5-6.5C6 7 14 9 20 3zM4 21c2-5 6-8 11-10"/></symbol>
+    <symbol id="i-python" viewBox="0 0 24 24"><path d="M12 12H9.5A2.5 2.5 0 0 0 7 14.5V16H5.5C4 16 3 14.5 3 12s1-4 2.5-4H12M7.5 8V5.5C7.5 4 9 3 12 3s4.5 1 4.5 2.5v4A2.5 2.5 0 0 1 14 12h-2"/><path d="M12 12H9.5A2.5 2.5 0 0 0 7 14.5V16H5.5C4 16 3 14.5 3 12s1-4 2.5-4H12M7.5 8V5.5C7.5 4 9 3 12 3s4.5 1 4.5 2.5v4A2.5 2.5 0 0 1 14 12h-2" transform="rotate(180 12 12)"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M13 5.5l-5 7.5h4l-1 5.5 5-7.5h-4z"/></symbol>
+    <symbol id="i-node" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><text x="12" y="14.8" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">JS</text></symbol>
+    <symbol id="i-express" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><text x="12" y="15.3" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">ex</text></symbol>
+    <symbol id="i-dotnet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><text x="12" y="14.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">.NET</text></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 4C4.5 4 7 11 3.5 12 7 13 4.5 20 8 20M16 4c3.5 0 1 7 4.5 8-3.5 1-1 8-4.5 8M9.5 12h.01M12 12h.01M14.5 12h.01"/></symbol>
+    <symbol id="i-services" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="15.5" width="6" height="6" rx="1.5"/><rect x="15.5" y="15.5" width="6" height="6" rx="1.5"/><path d="M12 8.5V12M5.5 15.5V12h13v3.5"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M6.8 10.2l3.4-3.4M13.8 6.8l3.4 3.4M17.2 13.8l-3.4 3.4M10.2 17.2l-3.4-3.4"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4L11.5 6M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></symbol>
+    <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></symbol>
+    <symbol id="i-rag" viewBox="0 0 24 24"><path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2M8 8h4M8 12h2.5"/><circle cx="15.5" cy="15.5" r="3.5"/><path d="M18 18l3 3"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+    <symbol id="i-agents" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6.5" rx="2"/><rect x="2" y="14.5" width="8" height="6.5" rx="2"/><rect x="14" y="14.5" width="8" height="6.5" rx="2"/><path d="M12 9.5v2.5M6 14.5V12h12v2.5M11 6.2h.01M13.5 6.2h.01"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 1 5.8-1.3l-3 3 .5 2 2 .5 1.5-1.5a4.8 4.8 0 0 1-6.7 4.7L8 20.5a2.5 2.5 0 0 1-3.5-3.5l6.8-6.8a4.8 4.8 0 0 1 3.4-3.9z"/></symbol>
+    <symbol id="i-prompt" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-eval" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M8.5 14l2.5 2.5 4.5-5"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M3 5h3c5 0 5 7 10 7h5M3 19h3c5 0 5-7 10-7M18 9l3 3-3 3"/></symbol>
+    <symbol id="i-vector" viewBox="0 0 24 24"><path d="M4 3v17h17M4 20L15 9M10.5 9H15v4.5"/><circle cx="19" cy="5" r="1.3"/><circle cx="9" cy="6" r="1.3"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-sql" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none" font-family="Sora,Inter,sans-serif">SQL</text></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7-2-14 4-14 13v1M20 4c0 8-4 12-14 13M6 18l-2 3M10 13l5-4"/></symbol>
+    <symbol id="i-redis" viewBox="0 0 24 24"><path d="M12 3l9 3.5-9 3.5-9-3.5zM3 6.5V11l9 3.5 9-3.5V6.5M3 11v5l9 3.5 9-3.5v-5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.7h18M9.5 9.5V20"/></symbol>
+    <symbol id="i-chroma" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+    <symbol id="i-duck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="10" cy="12" r="3.5"/><path d="M16 12h2.5"/></symbol>
+    <symbol id="i-azure" viewBox="0 0 24 24"><path d="M9.5 4L3 18h5L14 5zM14.5 6.5L11.5 14l5 4L8 20h13z"/></symbol>
+    <symbol id="i-helm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v8.5M12 13.5V22M2 12h8.5M13.5 12H22M5 5l5.9 5.9M13.1 13.1L19 19M19 5l-5.9 5.9M10.9 13.1L5 19"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="2" y="6" width="6" height="5" rx="1"/><rect x="9.5" y="6" width="6" height="5" rx="1"/><path d="M2 15.5h18M17 12.5l3.5 3-3.5 3M18.5 8.5H22"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></symbol>
+    <symbol id="i-docker" viewBox="0 0 24 24"><path d="M2 12h18c1 0 2-.5 2.5-1.5M2 12c0 5 3 8 8 8s8.5-3 10-8M5 12V9h9v3M8 12V6h3v6M11 9V6M14 9v3M14 9h3v3"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8" r="2.3"/><path d="M6 7.3v9.4M18 10.3c0 4-6 3-11.5 6.7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M18.2 8c5 0 5 8 0 8-4.5 0-7.9-8-12.4-8-5 0-5 8 0 8 4.5 0 7.9-8 12.4-8z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></symbol>
+    <symbol id="i-blueprint" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h7v12M10 14h11M14 3v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19M12 2.5c-5 5-5 14 0 19"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19a10 10 0 0 1 0-14M19.1 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-kafka" viewBox="0 0 24 24"><circle cx="9" cy="12" r="2.8"/><circle cx="9" cy="4.5" r="2"/><circle cx="9" cy="19.5" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 6.5v2.7M9 14.8v2.7M11.5 10.7l3.7-1.8M11.5 13.3l3.7 1.8"/></symbol>
+    <symbol id="i-saga" viewBox="0 0 24 24"><path d="M4 5h9a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h11M16 16l3 3-3 3"/><circle cx="4" cy="5" r="1.5"/></symbol>
+    <symbol id="i-cache" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M13 11l-3 4h4l-3 4"/></symbol>
+    <symbol id="i-async" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.5 7.5L3 10M3 4v6h6M4 13a8 8 0 0 0 14.5 3.5L21 14M21 20v-6h-6"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M12 2.5l4.5 7.5h-9z"/><rect x="3" y="14" width="7.5" height="7.5" rx="1"/><circle cx="17.3" cy="17.7" r="3.8"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M8.5 6.5h.01"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5c5-5 7.5-8.5 7.5-12a7.5 7.5 0 0 0-15 0c0 3.5 2.5 7 7.5 12z"/><circle cx="12" cy="9.5" r="2.7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 1 1 10 3.5 7 7 0 0 0 20.5 14z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 21v-7M12 21V9M19 21V3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18M12 12v2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5v1A3.5 3.5 0 0 0 7 10.5M17 6h3.5v1a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 20.5h8M9.5 20.5c0-2 1-3 2.5-3s2.5 1 2.5 3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 12h5M8 12l6-7h7M8 12l6 7h7M18 2l3 3-3 3M18 16l3 3-3 3"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 17M8 16.5L20 7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5V8.5h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM7.5 7.5h.01"/></symbol>
+  </svg>
 
-    <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Page loader (only shown when JavaScript is running) -->
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__mark" data-config="initials">AS</div>
-      <div class="loader__bar"><span></span></div>
-    </div>
+  <!-- Page loader (only shown when JavaScript is running) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="logo__mark loader__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="logo__line" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><path class="logo__light" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><circle class="logo__node" cx="19.5" cy="40.5" r="3.2"/></svg></span>
+    <div class="loader__bar"><span></span></div>
+  </div>
 
-    <!-- Ambient background: moving grid, particles, cursor glow -->
-    <div class="backdrop" aria-hidden="true">
-      <div class="backdrop__grid"></div>
-      <canvas class="backdrop__particles" id="particles"></canvas>
-    </div>
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Ambient background: moving grid, particles, cursor glow -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__grid"></div>
+    <canvas class="backdrop__particles" id="particles"></canvas>
+  </div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- ============ NAVIGATION ============ -->
-    <header class="site-header" id="site-header">
-      <div class="container site-header__inner">
-        <a class="logo" href="#home" aria-label="Home"
-          ><span class="logo__mark" data-config="initials">AS</span></a
-        >
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <!-- Logo: A and S drawn as one line. The same shape is in the loader, footer and favicon.svg -->
+      <a class="logo" href="#home" aria-label="Home"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="logo-line" gradientUnits="userSpaceOnUse" x1="8" y1="45" x2="56" y2="19"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#A5B4FC"/><stop offset="1" stop-color="#D08BFF"/></linearGradient></defs><path class="logo__line" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><path class="logo__light" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><circle class="logo__node" cx="19.5" cy="40.5" r="3.2"/></svg></span></a>
 
-        <nav class="nav" id="site-nav" aria-label="Main">
-          <ul class="nav__list">
-            <li>
-              <a class="nav__link is-active" href="#home" aria-current="true"
-                >Home</a
-              >
-            </li>
-            <li><a class="nav__link" href="#about">About</a></li>
-            <li><a class="nav__link" href="#skills">Skills</a></li>
-            <li><a class="nav__link" href="#experience">Experience</a></li>
-            <li><a class="nav__link" href="#projects">Projects</a></li>
-            <li><a class="nav__link" href="#achievements">Achievements</a></li>
-            <li><a class="nav__link" href="#contact">Contact</a></li>
-          </ul>
-          <span
-            class="nav__indicator"
-            id="nav-indicator"
-            aria-hidden="true"
-          ></span>
-          <a
-            class="btn btn--primary btn--small nav__resume"
-            data-resume
-            href="assets/resume.pdf"
-            download="Abhijit-Suryawanshi-Resume.pdf"
-          >
-            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg
-            >Download Resume
-          </a>
-        </nav>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#home" aria-current="true"><span class="nav__icon" style="--c:#818CF8" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>Home</a></li>
+          <li><a class="nav__link" href="#skills"><span class="nav__icon" style="--c:#C084FC" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Skills</a></li>
+          <li><a class="nav__link" href="#experience"><span class="nav__icon" style="--c:#22D3EE" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Experience</a></li>
+          <li><a class="nav__link" href="#projects"><span class="nav__icon" style="--c:#60A5FA" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>Projects</a></li>
+          <li><a class="nav__link" href="#achievements"><span class="nav__icon" style="--c:#FBBF24" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>Achievements</a></li>
+          <li><a class="nav__link" href="#contact"><span class="nav__icon" style="--c:#F472B6" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Contact</a></li>
+        </ul>
+        <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a class="btn btn--primary btn--small nav__resume" data-resume href="assets/resume.pdf" download="Abhijit-Suryawanshi-Resume.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume
+        </a>
+        <ul class="social nav__social">
+          <li><a class="icon-btn" data-link="github" href="#contact" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          <li><a class="icon-btn" data-link="linkedin" href="#contact" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a class="icon-btn" data-link="email" href="#contact" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+        </ul>
+      </nav>
 
-        <div class="site-header__actions">
-          <button
-            class="icon-btn theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Switch to light theme"
-          >
-            <svg class="icon theme-toggle__sun" aria-hidden="true">
-              <use href="#i-sun" />
-            </svg>
-            <svg class="icon theme-toggle__moon" aria-hidden="true">
-              <use href="#i-moon" />
-            </svg>
-          </button>
-          <button
-            class="icon-btn menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="site-nav"
-          >
-            <span class="menu-toggle__bar"></span
-            ><span class="menu-toggle__bar"></span>
-          </button>
-        </div>
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main id="main">
-      <!-- ============ HERO ============ -->
-      <section class="hero" id="home" data-section aria-labelledby="hero-title">
-        <!-- Soft drifting light behind the whole hero, independent of the photo -->
-        <div class="aurora" id="aurora" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
+  <main id="main">
 
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <p class="hero__name hero-in" data-config="name">
-              Abhijit Suryawanshi
-            </p>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" data-section aria-labelledby="hero-title">
+      <!-- Soft drifting light behind the whole hero, independent of the photo -->
+      <div class="aurora" id="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
-            <h1 class="hero__title" id="hero-title">
-              <span class="line"
-                ><span
-                  >Building <em class="gradient-text">Scalable</em></span
-                ></span
-              >
-              <span class="line"
-                ><span
-                  ><em class="gradient-text">Software</em> &amp;
-                  Intelligent</span
-                ></span
-              >
-              <span class="line"
-                ><span><em class="gradient-text">AI Systems</em></span></span
-              >
-            </h1>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="availability hero-in"><span class="availability__dot" aria-hidden="true"></span><span data-config="availability">Open to Opportunities</span></p>
 
-            <p class="hero__role hero-in">
-              <span class="sr-only"
-                >Software Engineer, Full-Stack Developer, Backend Engineer,
-                Agentic AI Engineer</span
-              >
-              <span aria-hidden="true"
-                ><span class="hero__prompt">&gt;</span>
-                <span id="typed-role">Software Engineer</span
-                ><span class="caret"></span
-              ></span>
-            </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span>Building <em class="gradient-text">Scalable</em></span></span>
+            <span class="line"><span><em class="gradient-text">Software</em> &amp; Intelligent</span></span>
+            <span class="line"><span><em class="gradient-text">AI Systems</em></span></span>
+          </h1>
 
-            <p class="hero__text hero-in">
-              I'm a Software Engineer specializing in full-stack development,
-              scalable backend systems, and production-grade Agentic AI
-              applications. I build intelligent solutions using Java, Python,
-              Spring Boot, FastAPI, LangGraph, React, and Vue.js.
-            </p>
+          <p class="hero__role hero-in">
+            <span class="sr-only">Software Engineer, Full-Stack Developer, Backend Engineer, Agentic AI Engineer, Competitive Programmer</span>
+            <span aria-hidden="true"><span class="hero__prompt">&gt;</span> <span id="typed-role">Software Engineer</span><span class="caret"></span></span>
+          </p>
 
-            <div class="hero__actions hero-in">
-              <a class="btn btn--primary" href="#projects"
-                >View My Projects<svg
-                  class="icon btn__arrow"
-                  aria-hidden="true"
-                >
-                  <use href="#i-arrow" /></svg
-              ></a>
-              <a
-                class="btn btn--ghost"
-                data-resume
-                href="assets/resume.pdf"
-                download="Abhijit-Suryawanshi-Resume.pdf"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#i-download" /></svg
-                >Download Resume</a
-              >
-              <a class="btn btn--text" href="#contact">Contact Me</a>
-            </div>
+          <p class="hero__text hero-in">I'm a Software Engineer and competitive programmer. I build scalable backend systems and production-grade AI agents.</p>
 
-            <div class="hero__meta hero-in">
-              <ul class="social">
-                <li>
-                  <a
-                    class="icon-btn"
-                    data-link="github"
-                    href="#contact"
-                    aria-label="GitHub"
-                    ><svg class="icon" aria-hidden="true">
-                      <use href="#i-github" /></svg
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    class="icon-btn"
-                    data-link="linkedin"
-                    href="#contact"
-                    aria-label="LinkedIn"
-                    ><svg class="icon" aria-hidden="true">
-                      <use href="#i-linkedin" /></svg
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    class="icon-btn"
-                    data-link="email"
-                    href="#contact"
-                    aria-label="Email"
-                    ><svg class="icon" aria-hidden="true">
-                      <use href="#i-mail" /></svg
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    class="icon-btn"
-                    data-link="leetcode"
-                    href="#contact"
-                    aria-label="LeetCode"
-                    ><svg class="icon" aria-hidden="true">
-                      <use href="#i-leetcode" /></svg
-                  ></a>
-                </li>
-              </ul>
-              <p class="hero__place">
-                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg
-                ><span data-config="location">Bangalore, India</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Profile photo. To change it, replace assets/images/profile.jpg (path set in js/config.js).
-             The initials sit behind the photo and show whenever it cannot load. -->
-          <div class="hero__visual" id="hero-visual">
-            <div class="portrait">
-              <div class="photo photo--hero">
-                <span
-                  class="photo__initials"
-                  aria-hidden="true"
-                  data-config="initials"
-                  >AS</span
-                >
-                <img
-                  class="photo__img"
-                  data-photo
-                  src="assets/images/profile.jpg"
-                  alt="Portrait of Abhijit Suryawanshi"
-                  width="800"
-                  height="800"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <p class="availability">
-                <span class="availability__dot" aria-hidden="true"></span
-                ><span data-config="availability">Open to Opportunities</span>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <a class="scroll-cue" href="#about" aria-label="Scroll to About"
-          ><span></span
-        ></a>
-      </section>
-
-      <!-- ============ INTERACTIVE TECH STACK (tiles rendered by stack.js) ============ -->
-      <section
-        class="section stack"
-        id="stack"
-        data-section
-        data-nav="home"
-        aria-labelledby="stack-title"
-      >
-        <div class="container">
-          <h2 class="section__title" id="stack-title" data-reveal>
-            Pick a technology to see how it fits my work
-          </h2>
-          <div
-            class="stack__field"
-            id="stack-field"
-            role="group"
-            aria-label="Technologies. Use the arrow keys to move between them."
-            data-reveal
-          ></div>
-          <div class="stack__details" id="stack-details"></div>
-          <noscript
-            ><p>
-              Java, Spring Boot, Python, FastAPI, .NET, Node.js, React, Vue.js,
-              TypeScript, LangGraph, LangChain, DeepAgents, Claude Agent SDK,
-              MCP, PostgreSQL, SQLite, Redis, ChromaDB, Azure, Docker and Kafka.
-            </p></noscript
-          >
-        </div>
-      </section>
-
-      <!-- ============ ABOUT ============ -->
-      <section
-        class="section"
-        id="about"
-        data-section
-        aria-labelledby="about-title"
-      >
-        <div class="container about">
-          <div class="about__copy">
-            <h2 class="section__title" id="about-title" data-reveal>
-              I work across the whole stack, from the interface to the agents
-              behind it
-            </h2>
-            <div class="byline" data-reveal>
-              <div class="photo photo--small">
-                <span
-                  class="photo__initials"
-                  aria-hidden="true"
-                  data-config="initials"
-                  >AS</span
-                >
-                <img
-                  class="photo__img"
-                  data-photo
-                  src="assets/images/profile.jpg"
-                  alt=""
-                  width="800"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div>
-                <p class="byline__name" data-config="name">
-                  Abhijit Suryawanshi
-                </p>
-                <p class="byline__role">
-                  <span data-config="jobTitle">Software Engineer</span> at
-                  <span data-config="company">Energy Exemplar</span>
-                </p>
-              </div>
-            </div>
-            <p class="about__lead" data-reveal>
-              I am a Software Engineer with experience in building scalable
-              enterprise applications, distributed backend systems, and
-              production-grade AI agents.
-            </p>
-            <p data-reveal>
-              Since January 2024 I've been at Energy Exemplar, where one feature
-              often means all three layers: a Vue interface, the services and
-              queues behind it, and an agent that can plan and act on a user's
-              request.
-            </p>
-
-            <dl class="layers">
-              <div class="layers__row" data-reveal>
-                <dt>
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-window" /></svg
-                  >Frontend
-                </dt>
-                <dd>
-                  Full-stack application development with interfaces that update
-                  in real time.
-                </dd>
-              </div>
-              <div class="layers__row" data-reveal>
-                <dt>
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-services" /></svg
-                  >Backend
-                </dt>
-                <dd>
-                  Microservices architecture, REST API development, distributed
-                  systems, cloud-based applications, real-time event-driven
-                  systems and performance optimization.
-                </dd>
-              </div>
-              <div class="layers__row" data-reveal>
-                <dt>
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-graph" /></svg
-                  >AI engineering
-                </dt>
-                <dd>
-                  Agentic AI systems and Retrieval-Augmented Generation (RAG).
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <!-- Each stat opens the project it came from -->
-          <div class="stats">
-            <button
-              class="card stat"
-              type="button"
-              data-open-project="solution-querying"
-              data-reveal
-              style="--i: 0"
-            >
-              <span class="stat__value" data-count="{90}%">90%</span>
-              <span class="stat__label">Faster Time to First Byte</span>
-              <span class="stat__more"
-                >Solution querying<svg class="icon" aria-hidden="true">
-                  <use href="#i-arrow" /></svg
-              ></span>
-            </button>
-            <button
-              class="card stat"
-              type="button"
-              data-open-project="plexos-multi-agent"
-              data-reveal
-              style="--i: 1"
-            >
-              <span class="stat__value" data-count="{60}–{70}%">60–70%</span>
-              <span class="stat__label"
-                >Reduction in Model Configuration Time</span
-              >
-              <span class="stat__more"
-                >Multi-agent assistant<svg class="icon" aria-hidden="true">
-                  <use href="#i-arrow" /></svg
-              ></span>
-            </button>
-            <button
-              class="card stat"
-              type="button"
-              data-open-project="artifact-cloning"
-              data-reveal
-              style="--i: 2"
-            >
-              <span class="stat__value" data-count="{75}–{85}%">75–85%</span>
-              <span class="stat__label">Projected Clone Time Reduction</span>
-              <span class="stat__more"
-                >Artifact cloning<svg class="icon" aria-hidden="true">
-                  <use href="#i-arrow" /></svg
-              ></span>
-            </button>
-            <button
-              class="card stat"
-              type="button"
-              data-open-project="plexos-multi-agent"
-              data-reveal
-              style="--i: 3"
-            >
-              <span class="stat__value" data-count="{30}+">30+</span>
-              <span class="stat__label">AI Agent Tools</span>
-              <span class="stat__more"
-                >Multi-agent assistant<svg class="icon" aria-hidden="true">
-                  <use href="#i-arrow" /></svg
-              ></span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ SKILLS ============ -->
-      <section
-        class="section section--tint"
-        id="skills"
-        data-section
-        aria-labelledby="skills-title"
-      >
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title" id="skills-title" data-reveal>
-              Technical skills
-            </h2>
-            <p class="section__lede" data-reveal>
-              The tools I reach for, grouped by where they sit in a system.
-            </p>
-          </div>
-
-          <div
-            class="filters"
-            role="group"
-            aria-label="Filter skills by category"
-            data-filter-group="skills"
-            data-reveal
-          >
-            <button
-              class="filter is-active"
-              type="button"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              All
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="frontend"
-              aria-pressed="false"
-            >
-              Frontend
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="backend"
-              aria-pressed="false"
-            >
-              Backend
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="ai"
-              aria-pressed="false"
-            >
-              Agentic AI
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="database"
-              aria-pressed="false"
-            >
-              Databases
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="cloud"
-              aria-pressed="false"
-            >
-              Cloud &amp; DevOps
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="architecture"
-              aria-pressed="false"
-            >
-              Architecture
-            </button>
-          </div>
-
-          <div class="skills" id="skills-grid">
-            <article
-              class="card skill-card skill-card--wide tone-purple"
-              data-category="ai"
-              data-reveal
-              style="--i: 0"
-            >
-              <h3>Agentic AI</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-graph" /></svg
-                  >LangGraph
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-chain" /></svg
-                  >LangChain
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-layers" /></svg
-                  >DeepAgents
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-burst" /></svg
-                  >Claude Agent SDK
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-rag" /></svg
-                  >RAG
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-plug" /></svg
-                  >MCP
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-agents" /></svg
-                  >Multi-Agent Systems
-                </li>
-                <li class="chip" style="--n: 7">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-wrench" /></svg
-                  >Tool Calling
-                </li>
-                <li class="chip" style="--n: 8">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-prompt" /></svg
-                  >Prompt Engineering
-                </li>
-                <li class="chip" style="--n: 9">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-eval" /></svg
-                  >LLM Evaluation
-                </li>
-                <li class="chip" style="--n: 10">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-merge" /></svg
-                  >Hybrid Retrieval
-                </li>
-                <li class="chip" style="--n: 11">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-vector" /></svg
-                  >Vector Search
-                </li>
-              </ul>
-            </article>
-            <article
-              class="card skill-card tone-indigo"
-              data-category="backend"
-              data-reveal
-              style="--i: 1"
-            >
-              <h3>Backend</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-java" /></svg
-                  >Java
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-spring" /></svg
-                  >Spring Boot
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-python" /></svg
-                  >Python
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-bolt" /></svg
-                  >FastAPI
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-node" /></svg
-                  >Node.js
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-express" /></svg
-                  >Express.js
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-dotnet" /></svg
-                  >.NET
-                </li>
-                <li class="chip" style="--n: 7">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-api" /></svg
-                  >REST APIs
-                </li>
-                <li class="chip" style="--n: 8">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-services" /></svg
-                  >Microservices
-                </li>
-              </ul>
-            </article>
-            <article
-              class="card skill-card tone-cyan"
-              data-category="frontend"
-              data-reveal
-              style="--i: 2"
-            >
-              <h3>Frontend</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-react" /></svg
-                  >React.js
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-vue" /></svg
-                  >Vue.js
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true"><use href="#i-js" /></svg
-                  >JavaScript
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true"><use href="#i-ts" /></svg
-                  >TypeScript
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-html" /></svg
-                  >HTML5
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-css" /></svg
-                  >CSS3
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-socket" /></svg
-                  >WebSockets
-                </li>
-                <li class="chip" style="--n: 7">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-sse" /></svg
-                  >Server-Sent Events
-                </li>
-              </ul>
-            </article>
-            <article
-              class="card skill-card skill-card--wide tone-indigo"
-              data-category="cloud"
-              data-reveal
-              style="--i: 0"
-            >
-              <h3>Cloud &amp; DevOps</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-azure" /></svg
-                  >Microsoft Azure
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-helm" /></svg
-                  >Azure Kubernetes Service
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-bus" /></svg
-                  >Azure Service Bus
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-cube" /></svg
-                  >Azure Blob Storage
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-docker" /></svg
-                  >Docker
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-git" /></svg
-                  >Git
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-github" /></svg
-                  >GitHub
-                </li>
-                <li class="chip" style="--n: 7">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-loop" /></svg
-                  >CI/CD
-                </li>
-                <li class="chip" style="--n: 8">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-pulse" /></svg
-                  >OpenTelemetry
-                </li>
-              </ul>
-            </article>
-            <article
-              class="card skill-card skill-card--wide tone-purple"
-              data-category="architecture"
-              data-reveal
-              style="--i: 1"
-            >
-              <h3>Architecture</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-blueprint" /></svg
-                  >System Design
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-globe" /></svg
-                  >Distributed Systems
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-radio" /></svg
-                  >Event-Driven Architecture
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-kafka" /></svg
-                  >Kafka
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-saga" /></svg
-                  >Saga Pattern
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-cache" /></svg
-                  >Caching
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-async" /></svg
-                  >Asynchronous Processing
-                </li>
-                <li class="chip" style="--n: 7">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-shapes" /></svg
-                  >Design Patterns
-                </li>
-              </ul>
-            </article>
-            <article
-              class="card skill-card tone-cyan"
-              data-category="database"
-              data-reveal
-              style="--i: 2"
-            >
-              <h3>Databases</h3>
-              <ul class="chips">
-                <li class="chip" style="--n: 0">
-                  <svg class="icon" aria-hidden="true"><use href="#i-db" /></svg
-                  >PostgreSQL
-                </li>
-                <li class="chip" style="--n: 1">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-sql" /></svg
-                  >SQL
-                </li>
-                <li class="chip" style="--n: 2">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-feather" /></svg
-                  >SQLite
-                </li>
-                <li class="chip" style="--n: 3">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-redis" /></svg
-                  >Redis
-                </li>
-                <li class="chip" style="--n: 4">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-table" /></svg
-                  >Azure Table Storage
-                </li>
-                <li class="chip" style="--n: 5">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-chroma" /></svg
-                  >ChromaDB
-                </li>
-                <li class="chip" style="--n: 6">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-duck" /></svg
-                  >DuckDB
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ EXPERIENCE ============ -->
-      <section
-        class="section"
-        id="experience"
-        data-section
-        aria-labelledby="experience-title"
-      >
-        <div class="container experience">
-          <div class="experience__intro">
-            <h2 class="section__title" id="experience-title" data-reveal>
-              Professional experience
-            </h2>
-            <div class="experience__role" data-reveal>
-              <h3>Software Engineer</h3>
-              <p class="experience__prev">
-                Previously Associate Software Engineer
-              </p>
-              <p class="experience__company">Energy Exemplar</p>
-              <p class="experience__facts">
-                <time datetime="2024-01">January 2024</time> – Present
-              </p>
-              <p class="experience__facts">Pune, India</p>
-              <button
-                class="btn btn--ghost btn--small"
-                id="expand-all"
-                type="button"
-                aria-expanded="false"
-              >
-                Expand all
-              </button>
-            </div>
-          </div>
-
-          <ol class="timeline" id="timeline">
-            <li class="timeline__item" data-reveal>
-              <article class="card entry is-open">
-                <h4>
-                  <button
-                    class="entry__toggle"
-                    type="button"
-                    aria-expanded="true"
-                    aria-controls="entry-1"
-                  >
-                    <span class="entry__title">Agentic RAG assistants</span>
-                    <span class="entry__summary"
-                      >Support answers grounded in internal documentation</span
-                    >
-                    <svg class="icon entry__chevron" aria-hidden="true">
-                      <use href="#i-chevron" />
-                    </svg>
-                  </button>
-                </h4>
-                <div class="entry__panel" id="entry-1">
-                  <div>
-                    <ul class="ticks">
-                      <li>
-                        Developed production-grade Agentic RAG support
-                        assistants using Python, FastAPI, and LangGraph.
-                      </li>
-                      <li>
-                        Built hybrid retrieval pipelines using BM25, SQLite
-                        FTS5, sqlite-vec, and Reciprocal Rank Fusion.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li class="timeline__item" data-reveal>
-              <article class="card entry">
-                <h4>
-                  <button
-                    class="entry__toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="entry-2"
-                  >
-                    <span class="entry__title">Multi-agent systems</span>
-                    <span class="entry__summary"
-                      >60–70% less time spent configuring PLEXOS models</span
-                    >
-                    <svg class="icon entry__chevron" aria-hidden="true">
-                      <use href="#i-chevron" />
-                    </svg>
-                  </button>
-                </h4>
-                <div class="entry__panel" id="entry-2">
-                  <div>
-                    <ul class="ticks">
-                      <li>
-                        Developed multi-agent AI systems using LangGraph,
-                        DeepAgents, and Claude Agent SDK.
-                      </li>
-                      <li>
-                        Implemented specialized AI agents with 30+ tools for
-                        database operations, simulation execution, and model
-                        validation.
-                      </li>
-                      <li>
-                        Reduced PLEXOS model configuration time by 60–70%.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li class="timeline__item" data-reveal>
-              <article class="card entry">
-                <h4>
-                  <button
-                    class="entry__toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="entry-3"
-                  >
-                    <span class="entry__title">Performance engineering</span>
-                    <span class="entry__summary"
-                      >90% faster time to first byte on solution queries</span
-                    >
-                    <svg class="icon entry__chevron" aria-hidden="true">
-                      <use href="#i-chevron" />
-                    </svg>
-                  </button>
-                </h4>
-                <div class="entry__panel" id="entry-3">
-                  <div>
-                    <ul class="ticks">
-                      <li>
-                        Optimized solution querying with caching, streaming, and
-                        efficient data structures.
-                      </li>
-                      <li>
-                        Improved time to first byte by 90%, reduced payload size
-                        by 40%, and lowered peak memory usage by 50%.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li class="timeline__item" data-reveal>
-              <article class="card entry">
-                <h4>
-                  <button
-                    class="entry__toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="entry-4"
-                  >
-                    <span class="entry__title"
-                      >Distributed backend services</span
-                    >
-                    <span class="entry__summary"
-                      >Saga workflows, queues and scalable APIs</span
-                    >
-                    <svg class="icon entry__chevron" aria-hidden="true">
-                      <use href="#i-chevron" />
-                    </svg>
-                  </button>
-                </h4>
-                <div class="entry__panel" id="entry-4">
-                  <div>
-                    <ul class="ticks">
-                      <li>
-                        Designed distributed artifact cloning workflows using
-                        MassTransit Saga State Machines and Azure Service Bus.
-                      </li>
-                      <li>
-                        Developed scalable REST APIs and integrated
-                        microservices.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li class="timeline__item" data-reveal>
-              <article class="card entry">
-                <h4>
-                  <button
-                    class="entry__toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="entry-5"
-                  >
-                    <span class="entry__title">Real-time and frontend</span>
-                    <span class="entry__summary"
-                      >Live notifications and a modernized Vue codebase</span
-                    >
-                    <svg class="icon entry__chevron" aria-hidden="true">
-                      <use href="#i-chevron" />
-                    </svg>
-                  </button>
-                </h4>
-                <div class="entry__panel" id="entry-5">
-                  <div>
-                    <ul class="ticks">
-                      <li>
-                        Built real-time notification systems using event-driven
-                        architecture and WebSockets.
-                      </li>
-                      <li>
-                        Modernized frontend applications using Vue 3 Composition
-                        API.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ============ PROJECTS (cards rendered by projects.js) ============ -->
-      <section
-        class="section section--tint"
-        id="projects"
-        data-section
-        aria-labelledby="projects-title"
-      >
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title" id="projects-title" data-reveal>
-              Featured projects
-            </h2>
-            <p class="section__lede" data-reveal>
-              Professional work is described at a high level, and its source
-              code is private.
-            </p>
-          </div>
-
-          <div
-            class="filters"
-            role="group"
-            aria-label="Filter projects"
-            data-filter-group="projects"
-            data-reveal
-          >
-            <button
-              class="filter is-active"
-              type="button"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              All
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="professional"
-              aria-pressed="false"
-            >
-              Professional
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="personal"
-              aria-pressed="false"
-            >
-              Personal
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="ai"
-              aria-pressed="false"
-            >
-              Agentic AI
-            </button>
-            <button
-              class="filter"
-              type="button"
-              data-filter="backend"
-              aria-pressed="false"
-            >
-              Backend systems
-            </button>
-          </div>
-
-          <div class="projects" id="projects-grid"></div>
-          <noscript
-            ><p>
-              Turn on JavaScript to see project cards and details.
-            </p></noscript
-          >
-        </div>
-      </section>
-
-      <!-- ============ ARCHITECTURE (nodes rendered by architecture.js) ============ -->
-      <section
-        class="section"
-        id="architecture"
-        data-section
-        data-nav="projects"
-        aria-labelledby="architecture-title"
-      >
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title" id="architecture-title" data-reveal>
-              Inside the Agentic RAG Support Assistant
-            </h2>
-            <p class="section__lede" data-reveal>
-              Run the demo to follow a question from the gateway to a cited
-              answer, or select any step to see what it does.
-            </p>
-          </div>
-
-          <div class="arch" id="arch" data-reveal>
-            <div class="arch__bar">
-              <h3>Query pipeline</h3>
-              <button
-                class="btn btn--primary btn--small"
-                id="run-demo"
-                type="button"
-              >
-                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg
-                ><span>Run Demo</span>
-              </button>
-            </div>
-
-            <div class="arch__main">
-              <div class="diagram diagram--query" id="query-diagram"></div>
-
-              <aside class="inspector" aria-label="Step details">
-                <div
-                  class="inspector__node"
-                  id="inspector-node"
-                  aria-live="polite"
-                >
-                  <h4 id="inspector-title">User Query</h4>
-                  <p id="inspector-text"></p>
-                </div>
-                <div class="inspector__run">
-                  <p class="inspector__note">
-                    Simulated in your browser. No AI service is called.
-                  </p>
-                  <ol class="demo-log" id="demo-log"></ol>
-                  <p class="demo-answer" id="demo-answer" hidden></p>
-                </div>
-              </aside>
-            </div>
-
-            <div class="arch__bar arch__bar--second">
-              <h3>Ingestion pipeline</h3>
-              <p>Builds the index that retrieval searches</p>
-            </div>
-            <div class="diagram diagram--ingest" id="ingest-diagram"></div>
-          </div>
-          <noscript
-            ><p>
-              The interactive diagram needs JavaScript. The flow is: user query,
-              FastAPI gateway, LangGraph orchestrator, intent classification,
-              hybrid retrieval (BM25 and vector search), Reciprocal Rank Fusion,
-              context preparation, LLM response generation, citation validation,
-              streaming response.
-            </p></noscript
-          >
-        </div>
-      </section>
-
-      <!-- ============ ACHIEVEMENTS ============ -->
-      <section
-        class="section section--tint"
-        id="achievements"
-        data-section
-        aria-labelledby="achievements-title"
-      >
-        <div class="container">
-          <div class="section__head">
-            <h2 class="section__title" id="achievements-title" data-reveal>
-              Achievements
-            </h2>
-          </div>
-          <ul class="awards">
-            <li class="card award" data-reveal style="--i: 0">
-              <span class="brand brand--leetcode" aria-hidden="true">
-                <svg viewBox="0 0 95 111">
-                  <!-- The masks are strokes that "draw" each part of the logo -->
-                  <mask
-                    id="lc-dark"
-                    maskUnits="userSpaceOnUse"
-                    x="0"
-                    y="0"
-                    width="95"
-                    height="111"
-                  >
-                    <path
-                      class="draw"
-                      pathLength="1"
-                      d="M54.4 6.4 11.8 52.2C4.6 60 5.3 72 13.2 79.400L33 98.8"
-                    />
-                  </mask>
-                  <mask
-                    id="lc-orange"
-                    maskUnits="userSpaceOnUse"
-                    x="0"
-                    y="0"
-                    width="95"
-                    height="111"
-                  >
-                    <path
-                      class="draw draw--2"
-                      pathLength="1"
-                      d="M72.5 87.6 61.4 98.600C53.7 106.2 41 106.3 33.1 98.900L13.2 79.400C5.3 72 4.6 60 11.8 52.200L29.6 33.100C36.8 25.4 50.4 24.6 58.7 31.200L74.9 44.3"
-                    />
-                  </mask>
-                  <mask
-                    id="lc-bar"
-                    maskUnits="userSpaceOnUse"
-                    x="0"
-                    y="0"
-                    width="95"
-                    height="111"
-                  >
-                    <path
-                      class="draw draw--3"
-                      pathLength="1"
-                      d="M41 65.600H88.2"
-                    />
-                  </mask>
-                  <path
-                    mask="url(#lc-orange)"
-                    fill="#FFA116"
-                    d="M68.0063 83.0664C70.5 80.5764 74.5366 80.5829 77.0223 83.0809C79.508 85.579 79.5015 89.6226 77.0078 92.1127L65.9346 103.17C55.7187 113.371 39.06 113.519 28.6718 103.513C28.6117 103.456 23.9861 98.9201 8.72653 83.957C-1.42528 74.0029 -2.43665 58.0749 7.11648 47.8464L24.9282 28.7745C34.4095 18.6219 51.887 17.5122 62.7275 26.2789L78.9048 39.362C81.6444 41.5776 82.0723 45.5985 79.8606 48.3429C77.6488 51.0873 73.635 51.5159 70.8954 49.3003L54.7182 36.2173C49.0488 31.6325 39.1314 32.2622 34.2394 37.5006L16.4274 56.5727C11.7767 61.5522 12.2861 69.574 17.6456 74.8292C28.851 85.8169 37.4869 94.2846 37.4969 94.2942C42.8977 99.496 51.6304 99.4184 56.9331 94.1234L68.0063 83.0664Z"
-                  />
-                  <path
-                    mask="url(#lc-bar)"
-                    fill="#B3B3B3"
-                    d="M41.1067 72.0014C37.5858 72.0014 34.7314 69.1421 34.7314 65.615C34.7314 62.0879 37.5858 59.2286 41.1067 59.2286H88.1245C91.6454 59.2286 94.4997 62.0879 94.4997 65.615C94.4997 69.1421 91.6454 72.0014 88.1245 72.0014H41.1067Z"
-                  />
-                  <path
-                    mask="url(#lc-dark)"
-                    fill="#1A1A1A"
-                    d="M49.9118 2.02335C52.3173 -0.55232 56.3517 -0.686894 58.9228 1.72277C61.494 4.13244 61.6284 8.17385 59.2229 10.7495L16.4276 56.5729C11.7768 61.552 12.2861 69.5738 17.6453 74.8292L37.4088 94.2091C39.9249 96.6764 39.968 100.72 37.505 103.24C35.042 105.761 31.0056 105.804 28.4895 103.337L8.72593 83.9567C-1.42529 74.0021 -2.43665 58.0741 7.1169 47.8463L49.9118 2.02335Z"
-                  />
-                </svg>
-              </span>
-              <h3>
-                LeetCode <span class="rank rank--guardian">Guardian</span>
-              </h3>
-              <a class="award__link" data-link="leetcode" href="#contact"
-                >LeetCode profile<svg class="icon" aria-hidden="true">
-                  <use href="#i-external" /></svg
-              ></a>
-            </li>
-            <li class="card award" data-reveal style="--i: 1">
-              <span class="brand brand--codechef" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="#5B4638">
-                  <path
-                    class="chef__hat"
-                    d="M11.2574.0039c-.37.0101-.7353.041-1.1003.095C9.6164.153 9.0766.4236 8.482.694c-.757.3244-1.5147.6486-2.2176.7027-1.1896.3785-1.568.919-1.8925 1.3516 0 .054-.054.1079-.054.1079-.4325.865-.4873 1.73-.325 2.5952.1621.5407.3786 1.0282.5408 1.5148.3785 1.0274.7578 2.0007.92 3.1362.1622.3244.3235.7571.4316 1.1897.2704.8651.542 1.8383 1.353 2.5952l.0057-.0028c.0175.0183.0301.0387.0482.0568.0072-.0036.0141-.0063.0213-.0099l-.0213-.5849c.6489-.9733 1.5673-1.6221 2.865-1.8925.5195-.1093 1.081-.1497 1.6625-.1278a8.7733 8.7733 0 0 1 1.7988.2357c1.4599.3785 2.595 1.1358 2.6492 1.7846.0273.3549.0398.6952.0326 1.0364-.001.064-.0046.1285-.007.193l.1362.0682c.075-.0375.1424-.107.2059-.1902.0008-.001.002-.002.0028-.0028.0018-.0023.0039-.0061.0057-.0085.0396-.0536.0747-.1236.1107-.1931.0188-.0377.0372-.0866.0554-.1292.2048-.4622.362-1.1536.538-1.9635.0541-.2703.1092-.4864.1633-.7027.4326-.9733 1.0266-1.8382 1.6213-2.6492.9733-1.3518 1.8928-2.5962 1.7846-4.0561-1.784-3.4608-4.2718-4.0017-5.5695-4.272-.2163-.0541-.3233-.0539-.4856-.108-1.3382-.2433-2.4945-.3953-3.6046-.3648zm5.0428 14.3788a9.8602 9.8602 0 0 0-.0326-.9824c-.0541-.703-1.1892-1.46-2.7032-1.8386-.588-.1336-1.1764-.2142-1.7448-.2356-.539-.0137-1.0657.0248-1.5546.1277-1.2436.2704-2.2162.9193-2.811 1.8925l.0511 1.431c.6672-.3558 1.7326-.8747 3.139-.9994.0662-.0059.1368-.0059.2044-.0099.1177-.013.2667-.044.4444-.044 1.6075 0 3.2682.5336 4.8767 1.6483.039-.2744.0611-.549.071-.8234l.044.0227c.0028-.0622.0143-.1268.0156-.1888zM11.256.0578c.1239-.0034.2538.01.379.0114-.23-.0022-.4588.0026-.6871.0156.103-.0061.2046-.0242.308-.027zm.4983.0156c.6552.014 1.3255.0711 2.0387.1803-.6834-.0987-1.3646-.1671-2.0387-.1803zm-1.3147.0554c-.076.0087-.1527.0133-.2285.0241-.8168.1167-1.7742.7015-2.75 1.045.3545-.1323.7143-.2957 1.0747-.4501C9.0765.4774 9.6705.207 10.1571.1529c.0939-.0139.1886-.0133.2825-.0241zm-.2285.24c.1622 0 .3787-.0002.5409.0539-.1425-.0357-.2595-.026-.3706-.0142a1.174 1.174 0 0 1 .3166.0681c.5796 1.0012-.4264 5.2791-.6786 8.1492.1559 1.0276.3138 1.9963.4628 2.7201-.7029-1.7843-1.4067-4.921-1.5148-7.354-.054-.9733.001-1.8386.2172-2.4874C9.401.8557 9.7244.4228 10.2111.3687zm3.1361.271c-.811 2.1088-.9184 6.1092-.9725 7.3528-.054.5407-.0001 1.73.054 2.5952 0 .2163.054.4325.054.6488 0-.2163-.054-.3786-.054-.5948-.4326-3.2442-.974-7.1362.9185-10.002zm3.352.3777c-.2704 2.1628-1.4047 3.191-1.7832 5.2998-.1081 1.6762-.325 3.6222-.379 5.2984-.0541-1.6762-.0007-3.4601.2697-5.2444.2703-1.8384.8651-3.6776 1.8925-5.3538zm-10.381.433c-.3581.1194-.632.248-.8575.3805.2317-.1358.4996-.2666.8575-.3805zm.2101.1974c.2155.0025.4384.0734.6006.2357-.0067-.004-.0078-.0033-.0142-.0071.1331.0929.2666.2093.3932.3847-.2036.9673.2553 3.0317.0398 4.6694.0763 1.5485.0717 3.1804.849 4.4594-.9796-1.5107-1.176-3.4375-1.3218-5.236-.1128-1.0907-.2035-2.0969-.4642-2.9033-.144-.3047-.2684-.5745-.3833-.822-.0247-.0369-.0447-.0784-.071-.1135-.1082-.1082-.1619-.2696-.1619-.3777 0-.054.0539-.1618.108-.1618.054-.0541.1616-.0553.2157-.1094a1.013 1.013 0 0 1 .2101-.0184zm-1.3459.6133c-.0604.0201-.0923.041-.1405.061.1768-.034.3617.0339.5196.318-.1877.8916.4364 3.3685.4288 5.104.3124 1.8478.5496 3.8498 1.5716 5.1152C6.3723 11.5076 5.886 9.1286 5.5076 7.128 5.183 5.56 4.9125 4.2086 4.3718 3.776c-.054-.1081-.1079-.163-.1079-.2711 0-.1622-.0002-.3786.1079-.5949-.2772.6337-.4047 1.2673-.3706 1.901-.0445-.6487.0857-1.2905.3706-1.901 0-.054.054-.0538.054-.1079.012-.016.0314-.0349.044-.0511.0618-.0983.1308-.189.2257-.257.0557-.0615.0965-.1191.159-.1817-.0526.0555-.0872.1092-.1335.1647.0273-.018.0523-.0368.0838-.0525.1081-.1082.2154-.1633.3776-.1633zm-.3776.1633c-.0038.0075-.0076.0111-.0114.0184.0125-.0099.0242-.0208.037-.0298-.0074.0037-.0182.0077-.0256.0114zm14.7608 1.1343c-.0017.0052-.004.0104-.0057.0156.0378-.005.0751-.0173.1135-.0156-.0378-.0022-.0763.0103-.115.0199-.8634 2.6418-1.8874 5.2844-2.9118 7.9262a.0184.0184 0 0 1-.0015.0028c-.0874.4652-.234.8842-.5395 1.1898.4326-.4867.4854-1.1907.5395-2.0558.054-.811.0544-1.6761.487-2.5413 0-.0531.0012-.1058.0525-.159.0003-.0009.0012-.0019.0015-.0028.0973-.3524.202-.6885.3166-1.018.4183-1.2896 1.1396-3.1653 2.0131-3.3405.0163-.0052.034-.018.0497-.0213z"
-                  />
-                  <path
-                    d="M8.3726 16.2113l-.3238.1079c.1623.2163.2696.379.3777.433.1081.054.2168.108.379.108.0541 0 .1618 0 .2159-.054l.812-.2698c.0541 0 .1078-.054.1619-.054.1081 0 .1616 0 .2697.054l.2712.2698.2697-.054c-.1081-.1622-.2695-.3236-.3776-.3776-.1082-.0541-.2169-.1094-.379-.1094h-.108l-.866.3252h-.1618c-.1082 0-.2157 0-.2698-.054-.054-.054-.163-.1629-.2712-.3251zM5.7773 16.7523c-.2703.1621-.649.4324-1.1897.6487-.5407.2163-.9734.4325-1.1897.6488-.2163.2163-.3237.4326-.3237.6488 0 .1082.0537.1632.1618.2172.054.0541.1632.0539.2172.108.757.3244 1.5133.7019 2.2162 1.0803.1082.0541.2171.1632.2712.2173.054.054.1078.054.1618.054.1082 0 .2695-.0538.3777-.162.1081-.108.1632-.217.1632-.325 0-.1082-.055-.1618-.1632-.2158 0 0-.4328-.2165-1.1898-.541-.4866-.2162-.9179-.4326-1.1883-.5948.1623-.2704.486-.4865.9726-.7028.5407-.2163.9196-.4326 1.0818-.5948.054-.0541.054-.1078.054-.1619 0-.054-.0539-.1631-.108-.2172-.054-.054-.163-.1079-.2711-.1079zM17.0243 16.7523c-.054 0-.1618.0537-.2158.1078-.0541.1081-.1093.1632-.1093.2172v.054c.1622.1622.3797.2695.7041.3776.2704.054.5403.1632.8107.2172.3244.1082.5407.2693.6488.4856v.0553c0 .0541-.1088.1616-.3251.2698-.1082.054-.3245.2167-.5949.433-.2703.1622-.4326.3236-.5948.3776-.2163.1082-.3776.217-.4316.3252-.0541.054-.054.1077-.054.1618 0 .1081.0539.1077.108.2158.054.1081.1616.1093.2157.1093.054 0 .1078-.0554.1619-.0554.2703-.1622.6492-.3782 1.0818-.7567.4866-.3784.8655-.6484 1.0818-.8106.2163-.1082.3237-.2169.3237-.379 0-.0541.0002-.1618-.1079-.2159-.3785-.4325-.9185-.7022-1.5674-.9185-.1081-.0541-.2704-.1092-.5948-.1633-.1622-.054-.3249-.1079-.433-.1079zM11.2389 20.4293l.1619.3237c.054.1081.1076.163.2158.2711.054.054.163.1619.2712.1619h.1078c.1082 0 .1618 0 .2158-.054.0541-.054.1632-.0538.2173-.1079l.1618-.1618c.054-.054.108-.1092.108-.1633.054-.054.0537-.1078.1078-.1618 0-.0541.054-.108.054-.108-.0541.1082-.1618.2156-.2158.3238-.1082.054-.1616.1632-.2698.1632-.1081.0541-.217.054-.3251.054s-.2157.0001-.2697-.054c-.1082 0-.1632-.0538-.2173-.1079l-.1618-.1632c-.054-.0541-.1078-.1618-.1619-.2158z"
-                  />
-                  <path
-                    class="chef__eyes"
-                    d="M14.0500 17.5629c-.2704 0-.4866.055-.6488.2172-.2163.1622-.2699.4323-.2158.7567 0 .2703.1075.4865.2697.7027.1622.2163.3786.3252.5949.3252.1622 0 .2708-.0553.433-.1094.2703-.1622.379-.4319.379-.9185 0-.3785-.109-.6485-.2711-.8107-.1622-.1081-.3246-.1632-.541-.1632zM9.5623 17.6169c-.2704 0-.4866.055-.6488.2171-.2163.1622-.27.4323-.2158.7567 0 .2704.1075.4865.2697.7028s.3786.3251.5949.3251c.1622 0 .2708-.0552.433-.1093.2703-.1622.3776-.432.3776-.9186 0-.4325-.1075-.7025-.2697-.8106-.1622-.1082-.3247-.1633-.541-.1633zM9.5623 18.2670c.1622 0 .2711.1076.2711.2698 0 .1622-.163.2697-.2711.2697-.1622 0-.2698-.1075-.2698-.2697s.1076-.2698.2698-.2698zM13.9421 18.3210c.1622 0 .2711.1075.2711.2697 0 .1082-.109.2698-.2711.2698-.1622 0-.2698-.1076-.2698-.2698 0-.1622.1076-.2697.2698-.2697z"
-                  />
-                  <path
-                    class="chef__moustache"
-                    d="M10.3729 21.4571c-1.1355 0-1.8377 1.5136-3.4598.1619-.4326 2.6494 2.7583 2.866 4.11 1.7306.9192-.811.6475-1.9465-.6502-1.8925zM13.2393 21.4571c-1.2977-.054-1.568 1.0815-.6488 1.8925 1.3518 1.1355 4.5412.9188 4.1087-1.7306-1.6221 1.3517-2.2703-.1619-3.4599-.1619z"
-                  />
-                </svg>
-              </span>
-              <h3>
-                CodeChef <span class="rank rank--chef">5 Star ★★★★★</span>
-              </h3>
-              <a class="award__link" data-link="codechef" href="#contact"
-                >CodeChef profile<svg class="icon" aria-hidden="true">
-                  <use href="#i-external" /></svg
-              ></a>
-            </li>
-            <li class="card award" data-reveal style="--i: 2">
-              <span class="brand brand--codeforces" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    class="bar"
-                    fill="#F9C22E"
-                    d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3z"
-                  />
-                  <path
-                    class="bar bar--2"
-                    fill="#1F8ACB"
-                    d="M13.5 3c.828 0 1.5.672 1.5 1.5v15c0 .828-.672 1.5-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3z"
-                  />
-                  <path
-                    class="bar bar--3"
-                    fill="#C62828"
-                    d="M22.5 10.5c.828 0 1.5.672 1.5 1.5v7.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V12c0-.828.672-1.5 1.5-1.5h3z"
-                  />
-                </svg>
-              </span>
-              <h3>Codeforces <span class="rank rank--expert">Expert</span></h3>
-              <a class="award__link" data-link="codeforces" href="#contact"
-                >Codeforces profile<svg class="icon" aria-hidden="true">
-                  <use href="#i-external" /></svg
-              ></a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ============ CONTACT ============ -->
-      <section
-        class="section contact"
-        id="contact"
-        data-section
-        aria-labelledby="contact-title"
-      >
-        <div class="container contact__grid">
-          <div>
-            <h2
-              class="section__title contact__title"
-              id="contact-title"
-              data-reveal
-            >
-              Let's Build Something <em class="gradient-text">Amazing</em>
-            </h2>
-            <p class="section__lede" data-reveal>
-              I'm currently open to Software Engineering, Backend Engineering,
-              Full-Stack Development, and Agentic AI opportunities.
-            </p>
-
-            <ul class="contact__list" data-reveal>
-              <li>
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-mail" />
-                </svg>
-                <a data-link="email" data-link-text href="#contact">Email</a>
-                <button
-                  class="btn btn--ghost btn--small"
-                  id="copy-email"
-                  type="button"
-                >
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-copy" /></svg
-                  ><span>Copy email</span>
-                </button>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-linkedin" /></svg
-                ><a data-link="linkedin" href="#contact">LinkedIn</a>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-github" /></svg
-                ><a data-link="github" href="#contact">GitHub</a>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg
-                ><span data-config="location">Bangalore, India</span>
-              </li>
+          <!-- Focus areas, then coding ranks (these link to Achievements) -->
+          <div class="hero__tags hero-in">
+            <ul class="tag-row" aria-label="Focus areas">
+              <li class="tag">Backend Engineering</li>
+              <li class="tag">Agentic AI</li>
+              <li class="tag">Full-Stack Development</li>
+              <li class="tag">Distributed Systems</li>
+            </ul>
+            <ul class="tag-row" aria-label="Competitive programming ranks">
+              <li><a class="tag tag--rank" href="#achievements" style="--rank:255, 140, 40">LeetCode <strong>Guardian</strong></a></li>
+              <li><a class="tag tag--rank" href="#achievements" style="--rank:56, 165, 255">Codeforces <strong>Expert</strong></a></li>
+              <li><a class="tag tag--rank" href="#achievements" style="--rank:250, 204, 21">CodeChef <strong>5<span class="award__star" aria-hidden="true">&#9733;</span><span class="sr-only"> Star</span></strong></a></li>
             </ul>
           </div>
 
-          <form class="card form" id="contact-form" novalidate data-reveal>
-            <div class="field">
-              <label for="cf-name">Name</label>
-              <input
-                id="cf-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                maxlength="80"
-                aria-describedby="cf-name-error"
-              />
-              <p class="field__error" id="cf-name-error"></p>
-            </div>
-            <div class="field">
-              <label for="cf-email">Email</label>
-              <input
-                id="cf-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                maxlength="120"
-                aria-describedby="cf-email-error"
-              />
-              <p class="field__error" id="cf-email-error"></p>
-            </div>
-            <div class="field field--full">
-              <label for="cf-subject">Subject</label>
-              <input
-                id="cf-subject"
-                name="subject"
-                type="text"
-                required
-                maxlength="120"
-                aria-describedby="cf-subject-error"
-              />
-              <p class="field__error" id="cf-subject-error"></p>
-            </div>
-            <div class="field field--full">
-              <label for="cf-message">Message</label>
-              <textarea
-                id="cf-message"
-                name="message"
-                rows="5"
-                required
-                minlength="10"
-                maxlength="1500"
-                aria-describedby="cf-message-error"
-              ></textarea>
-              <p class="field__error" id="cf-message-error"></p>
-            </div>
-            <div class="form__foot field--full">
-              <button class="btn btn--primary" type="submit">
-                Send Message<svg class="icon btn__arrow" aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg>
-              </button>
-              <p class="form__status" id="form-status" role="status">
-                Opens a ready-to-send message in your email app.
-              </p>
-            </div>
-          </form>
-        </div>
-      </section>
-    </main>
+          <div class="hero__actions hero-in">
+            <a class="btn btn--primary" href="#projects">View My Projects<svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" data-resume href="assets/resume.pdf" download="Abhijit-Suryawanshi-Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
+            <a class="btn btn--text" href="#contact">Contact Me</a>
+          </div>
 
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-      <div class="container footer__grid">
-        <div>
-          <a class="logo" href="#home" aria-label="Back to top"
-            ><span class="logo__mark" data-config="initials">AS</span></a
-          >
-          <p>Scalable software and intelligent AI systems.</p>
+          <div class="hero__meta hero-in">
+            <ul class="social">
+              <li><a class="icon-btn" data-link="github" href="#contact" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+              <li><a class="icon-btn" data-link="linkedin" href="#contact" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+              <li><a class="icon-btn" data-link="email" href="#contact" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+            </ul>
+            <p class="hero__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-config="location">Bangalore, India</span></p>
+          </div>
         </div>
-        <nav aria-label="Footer">
-          <ul class="footer__links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#architecture">Architecture</a></li>
-            <li><a href="#contact">Contact</a></li>
+
+        <!-- Profile photo. To change it, replace assets/images/profile.jpg (path set in js/config.js).
+             The initials sit behind the photo and show whenever it cannot load. -->
+        <div class="hero__visual" id="hero-visual">
+          <div class="portrait">
+            <!-- A 3D sphere of light around the photo, explored by glowing agents (initSphere in animations.js) -->
+            <canvas class="sphere" id="sphere" aria-hidden="true"></canvas>
+            <div class="photo photo--hero">
+              <span class="photo__initials" aria-hidden="true" data-config="initials">AS</span>
+              <img class="photo__img" data-photo src="assets/images/profile.jpg" alt="Portrait of Abhijit Suryawanshi" width="800" height="800" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <p class="hero__name hero-in"><span data-config="name">Abhijit Suryawanshi</span></p>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#stack" aria-label="Scroll to the next section"><span></span></a>
+    </section>
+
+    <!-- ============ INTERACTIVE TECH STACK (tiles rendered by stack.js) ============ -->
+    <section class="section stack" id="stack" data-section data-nav="home" aria-labelledby="stack-title">
+      <div class="container">
+        <h2 class="section__title" id="stack-title" data-reveal>Pick a technology to see how it <em class="gradient-text">fits my work</em></h2>
+        <div class="stack__field" id="stack-field" role="group" aria-label="Technologies. Use the arrow keys to move between them." data-reveal></div>
+        <div class="stack__details" id="stack-details"></div>
+        <noscript><p>Java, Spring Boot, Python, FastAPI, .NET, Node.js, React, Vue.js, TypeScript, LangGraph, LangChain, DeepAgents, Claude Agent SDK, MCP, PostgreSQL, SQLite, Redis, ChromaDB, Azure, Docker and Kafka.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--tint" id="skills" data-section aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="skills-title" data-reveal>Technical <em class="gradient-text">skills</em></h2>
+          <p class="section__lede" data-reveal>The tools I reach for, grouped by where they sit in a system.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter skills by category" data-filter-group="skills" data-reveal>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="frontend" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>Frontend</button>
+          <button class="filter" type="button" data-filter="backend" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg>Backend</button>
+          <button class="filter" type="button" data-filter="ai" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg>Agentic AI</button>
+          <button class="filter" type="button" data-filter="database" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>Databases</button>
+          <button class="filter" type="button" data-filter="cloud" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Cloud &amp; DevOps</button>
+          <button class="filter" type="button" data-filter="architecture" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-blueprint"/></svg>Architecture</button>
+        </div>
+
+        <div class="skills" id="skills-grid">
+          <article class="card skill-card tone-purple" data-tone="ai" data-category="ai" data-reveal style="--i:0">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></span>
+              <div>
+                <h3>Agentic AI</h3>
+                <p>Agents that plan, use tools and check their own work</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#2DD4BF"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg>LangGraph</li>
+              <li class="chip" style="--n:1;--c:#34D399"><svg class="icon" aria-hidden="true"><use href="#i-chain"/></svg>LangChain</li>
+              <li class="chip" style="--n:2;--c:#818CF8"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>DeepAgents</li>
+              <li class="chip" style="--n:3;--c:#E08A66"><svg class="icon" aria-hidden="true"><use href="#i-burst"/></svg>Claude Agent SDK</li>
+              <li class="chip" style="--n:4;--c:#38BDF8"><svg class="icon" aria-hidden="true"><use href="#i-rag"/></svg>RAG</li>
+              <li class="chip" style="--n:5;--c:#F472B6"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>MCP</li>
+              <li class="chip" style="--n:6;--c:#C084FC"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Multi-Agent Systems</li>
+              <li class="chip" style="--n:7;--c:#FBBF24"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg>Tool Calling</li>
+              <li class="chip" style="--n:8;--c:#22D3EE"><svg class="icon" aria-hidden="true"><use href="#i-prompt"/></svg>Prompt Engineering</li>
+              <li class="chip" style="--n:9;--c:#4ADE80"><svg class="icon" aria-hidden="true"><use href="#i-eval"/></svg>LLM Evaluation</li>
+              <li class="chip" style="--n:10;--c:#A78BFA"><svg class="icon" aria-hidden="true"><use href="#i-merge"/></svg>Hybrid Retrieval</li>
+              <li class="chip" style="--n:11;--c:#FB7185"><svg class="icon" aria-hidden="true"><use href="#i-vector"/></svg>Vector Search</li>
+              <li class="chip" style="--n:12;--c:#10B981"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg>OpenAI Agents SDK</li>
+              <li class="chip" style="--n:13;--c:#60A5FA"><svg class="icon" aria-hidden="true"><use href="#i-async"/></svg>LiteLLM</li>
+              <li class="chip" style="--n:14;--c:#F97316"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>Arize Phoenix</li>
+            </ul>
+          </article>
+          <article class="card skill-card tone-indigo" data-tone="backend" data-category="backend" data-reveal style="--i:1">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg></span>
+              <div>
+                <h3>Backend</h3>
+                <p>Fast, reliable services and APIs</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#F89820"><svg class="icon" aria-hidden="true"><use href="#i-java"/></svg>Java</li>
+              <li class="chip" style="--n:1;--c:#6DB33F"><svg class="icon" aria-hidden="true"><use href="#i-spring"/></svg>Spring Boot</li>
+              <li class="chip" style="--n:2;--c:#4B9CD9"><svg class="icon" aria-hidden="true"><use href="#i-python"/></svg>Python</li>
+              <li class="chip" style="--n:3;--c:#14B8A6"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>FastAPI</li>
+              <li class="chip" style="--n:4;--c:#5FA04E"><svg class="icon" aria-hidden="true"><use href="#i-node"/></svg>Node.js</li>
+              <li class="chip" style="--n:5;--c:#94A3B8"><svg class="icon" aria-hidden="true"><use href="#i-express"/></svg>Express.js</li>
+              <li class="chip" style="--n:6;--c:#8B6CF0"><svg class="icon" aria-hidden="true"><use href="#i-dotnet"/></svg>.NET</li>
+              <li class="chip" style="--n:7;--c:#38BDF8"><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg>REST APIs</li>
+              <li class="chip" style="--n:8;--c:#818CF8"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg>Microservices</li>
+              <li class="chip" style="--n:9;--c:#A56BD6"><svg class="icon" aria-hidden="true"><use href="#i-prompt"/></svg>C#</li>
+            </ul>
+          </article>
+          <article class="card skill-card tone-cyan" data-tone="frontend" data-category="frontend" data-reveal style="--i:2">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
+              <div>
+                <h3>Frontend</h3>
+                <p>Quick, live, data-rich interfaces</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#61DAFB"><svg class="icon" aria-hidden="true"><use href="#i-react"/></svg>React.js</li>
+              <li class="chip" style="--n:1;--c:#42B883"><svg class="icon" aria-hidden="true"><use href="#i-vue"/></svg>Vue.js</li>
+              <li class="chip" style="--n:2;--c:#EBCB2B"><svg class="icon" aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
+              <li class="chip" style="--n:3;--c:#4A90E2"><svg class="icon" aria-hidden="true"><use href="#i-ts"/></svg>TypeScript</li>
+              <li class="chip" style="--n:4;--c:#F06529"><svg class="icon" aria-hidden="true"><use href="#i-html"/></svg>HTML5</li>
+              <li class="chip" style="--n:5;--c:#3C9CD7"><svg class="icon" aria-hidden="true"><use href="#i-css"/></svg>CSS3</li>
+              <li class="chip" style="--n:6;--c:#22D3EE"><svg class="icon" aria-hidden="true"><use href="#i-socket"/></svg>WebSockets</li>
+              <li class="chip" style="--n:7;--c:#A78BFA"><svg class="icon" aria-hidden="true"><use href="#i-sse"/></svg>Server-Sent Events</li>
+              <li class="chip" style="--n:8;--c:#FF5A6E"><svg class="icon" aria-hidden="true"><use href="#i-async"/></svg>TanStack Query</li>
+              <li class="chip" style="--n:9;--c:#F9A03F"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>AG Grid</li>
+              <li class="chip" style="--n:10;--c:#818CF8"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg>Web Workers</li>
+              <li class="chip" style="--n:11;--c:#FF4785"><svg class="icon" aria-hidden="true"><use href="#i-blueprint"/></svg>Storybook</li>
+              <li class="chip" style="--n:12;--c:#D9536F"><svg class="icon" aria-hidden="true"><use href="#i-eval"/></svg>Jest</li>
+            </ul>
+          </article>
+          <article class="card skill-card tone-indigo" data-tone="cloud" data-category="cloud" data-reveal style="--i:0">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
+              <div>
+                <h3>Cloud &amp; DevOps</h3>
+                <p>Shipping, scaling and watching it all run</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#2F9BF0"><svg class="icon" aria-hidden="true"><use href="#i-azure"/></svg>Microsoft Azure</li>
+              <li class="chip" style="--n:1;--c:#5B8DEF"><svg class="icon" aria-hidden="true"><use href="#i-helm"/></svg>Azure Kubernetes Service</li>
+              <li class="chip" style="--n:2;--c:#38BDF8"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Azure Service Bus</li>
+              <li class="chip" style="--n:3;--c:#22D3EE"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Azure Blob Storage</li>
+              <li class="chip" style="--n:4;--c:#2496ED"><svg class="icon" aria-hidden="true"><use href="#i-docker"/></svg>Docker</li>
+              <li class="chip" style="--n:5;--c:#F05133"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Git</li>
+              <li class="chip" style="--n:6;--c:#A3B1C6"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</li>
+              <li class="chip" style="--n:7;--c:#34D399"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg>CI/CD</li>
+              <li class="chip" style="--n:8;--c:#F5A800"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>OpenTelemetry</li>
+              <li class="chip" style="--n:9;--c:#A78BFA"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Application Insights</li>
+            </ul>
+          </article>
+          <article class="card skill-card tone-purple" data-tone="architecture" data-category="architecture" data-reveal style="--i:1">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-blueprint"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-blueprint"/></svg></span>
+              <div>
+                <h3>Architecture</h3>
+                <p>How the pieces fit together and keep working</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#FBBF24"><svg class="icon" aria-hidden="true"><use href="#i-blueprint"/></svg>System Design</li>
+              <li class="chip" style="--n:1;--c:#38BDF8"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Distributed Systems</li>
+              <li class="chip" style="--n:2;--c:#F472B6"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Event-Driven Architecture</li>
+              <li class="chip" style="--n:3;--c:#A3B1C6"><svg class="icon" aria-hidden="true"><use href="#i-kafka"/></svg>Kafka</li>
+              <li class="chip" style="--n:4;--c:#C084FC"><svg class="icon" aria-hidden="true"><use href="#i-saga"/></svg>Saga Pattern</li>
+              <li class="chip" style="--n:5;--c:#FB923C"><svg class="icon" aria-hidden="true"><use href="#i-cache"/></svg>Caching</li>
+              <li class="chip" style="--n:6;--c:#2DD4BF"><svg class="icon" aria-hidden="true"><use href="#i-async"/></svg>Asynchronous Processing</li>
+              <li class="chip" style="--n:7;--c:#818CF8"><svg class="icon" aria-hidden="true"><use href="#i-shapes"/></svg>Design Patterns</li>
+            </ul>
+          </article>
+          <article class="card skill-card tone-cyan" data-tone="database" data-category="database" data-reveal style="--i:2">
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg></div>
+            <header class="skill-card__head">
+              <span class="card-badge"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg></span>
+              <div>
+                <h3>Databases</h3>
+                <p>Storing data and finding it fast</p>
+              </div>
+            </header>
+            <ul class="chips">
+              <li class="chip" style="--n:0;--c:#5B9BD5"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>PostgreSQL</li>
+              <li class="chip" style="--n:1;--c:#F59E0B"><svg class="icon" aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
+              <li class="chip" style="--n:2;--c:#44A8E0"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg>SQLite</li>
+              <li class="chip" style="--n:3;--c:#FF5A4D"><svg class="icon" aria-hidden="true"><use href="#i-redis"/></svg>Redis</li>
+              <li class="chip" style="--n:4;--c:#38BDF8"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Azure Table Storage</li>
+              <li class="chip" style="--n:5;--c:#FF6F61"><svg class="icon" aria-hidden="true"><use href="#i-chroma"/></svg>ChromaDB</li>
+              <li class="chip" style="--n:6;--c:#F5D90A"><svg class="icon" aria-hidden="true"><use href="#i-duck"/></svg>DuckDB</li>
+              <li class="chip" style="--n:7;--c:#E0565B"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>SQL Server</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" data-section aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="experience-title" data-reveal>Professional <em class="gradient-text">experience</em></h2>
+          <p class="experience__tagline" data-reveal>I turn complex enterprise problems into fast, reliable, AI-powered software.</p>
+        </div>
+
+        <div class="experience">
+        <div class="experience__intro">
+          <div class="card experience__role" data-tone="company" data-reveal>
+            <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+            <header class="experience__company">
+              <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+              <div>
+                <h3 data-config="company">Energy Exemplar</h3>
+                <p class="experience__facts">Pune, India</p>
+              </div>
+            </header>
+            <ol class="roles">
+              <li class="roles__item">
+                <p class="roles__title"><span data-config="jobTitle">Software Engineer</span> <span class="roles__tag">Promoted</span></p>
+                <p class="experience__facts"><time datetime="2026-01">January 2026</time> – Present</p>
+              </li>
+              <li class="roles__item">
+                <p class="roles__title">Associate Software Engineer</p>
+                <p class="experience__facts"><time datetime="2024-01">January 2024</time> – <time datetime="2025-12">December 2025</time></p>
+              </li>
+            </ol>
+            <p class="experience__about">Building scalable enterprise applications and AI-powered systems for energy-market simulation platforms, across backend engineering, distributed systems, Agentic AI and full-stack development.</p>
+            <button class="btn btn--ghost btn--small" id="expand-all" type="button" aria-expanded="false">Expand all</button>
+          </div>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="timeline__item" data-reveal>
+            <article class="card entry is-open" data-tone="ai">
+              <h4><button class="entry__toggle" type="button" aria-expanded="true" aria-controls="entry-1">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg></span>
+                <span class="entry__title">PLEXOS Intelligence (AI Studio)</span>
+                <span class="entry__summary">An enterprise platform for autonomous AI agents</span>
+                <span class="entry__metric"><b>150+</b> agent capabilities</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-1"><div>
+                <ul class="ticks">
+                  <li>Developed backend components for a FastAPI agent service that gives every user an isolated Kubernetes pod.</li>
+                  <li>Implemented an extensible agent harness with interchangeable runtimes: Claude Agent SDK and LangGraph DeepAgents.</li>
+                  <li>Integrated about 30 tool groups with 150+ capabilities through an in-process MCP server, so agents can edit models, run simulations, query data and create reports.</li>
+                  <li>Implemented specialist sub-agents and integrated 63 reusable agent skills for repeatable, domain-specific work.</li>
+                  <li>Added human approval gates, long-term memory and a Goal Mode that keeps working until automated checks confirm the goal.</li>
+                  <li>Integrated LiteLLM as the central model gateway, with Arize Phoenix and Application Insights for tracing.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="plexos-intelligence" aria-label="View project: PLEXOS Intelligence (AI Studio)">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="ai">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-2">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-prompt"/></svg></span>
+                <span class="entry__title">Natural language assistant</span>
+                <span class="entry__summary">Questions about simulation data, answered without SQL</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-2"><div>
+                <ul class="ticks">
+                  <li>Built a deterministic LangGraph workflow covering intent, schema discovery, SQL caching, generation, validation, execution and the response.</li>
+                  <li>Developed an agentic path with OpenAI Agents SDK, where agents choose tools for SQL, schema inspection, file reading and congestion analysis.</li>
+                  <li>Added SQL validation and execution safeguards that stop unsafe AI-generated queries from reaching the database.</li>
+                  <li>Streamed answers and tool updates to the frontend with Server-Sent Events.</li>
+                  <li>Implemented tenant-level authorization, controlled retries, timeouts and client-disconnect handling.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="plexos-language-assistant" aria-label="View project: Natural language assistant">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="ai">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-3">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></span>
+                <span class="entry__title">Multi-agent model configuration</span>
+                <span class="entry__summary">Automates model edits, simulation runs and validation</span>
+                <span class="entry__metric"><b>60–70%</b> less setup time</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-3"><div>
+                <ul class="ticks">
+                  <li>Designed four specialized subagents with 30+ tools for database operations, model editing, simulation execution and validation.</li>
+                  <li>Implemented Execute, Plan and Advisor modes, so users choose how much is automated.</li>
+                  <li>Introduced human approval gates for sensitive operations.</li>
+                  <li>Implemented tenant-scoped checkpointing with PostgreSQL and SQLite, so agent work can be recovered.</li>
+                  <li>Used isolated Azure Kubernetes pods for secure multi-tenant execution.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="plexos-multi-agent" aria-label="View project: Multi-agent model configuration">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="ai">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-4">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-rag"/></svg></span>
+                <span class="entry__title">Agentic RAG support assistant</span>
+                <span class="entry__summary">Support answers grounded in enterprise documentation</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-4"><div>
+                <ul class="ticks">
+                  <li>Engineered hybrid retrieval that combines BM25 keyword search and vector search with SQLite FTS5 and sqlite-vec.</li>
+                  <li>Implemented Reciprocal Rank Fusion to merge keyword and semantic results.</li>
+                  <li>Developed automated ingestion from GitBook APIs and Azure Blob Storage, with normalization, chunking, embeddings and versioned index publishing.</li>
+                  <li>Integrated LangGraph and DeepAgents for multi-agent orchestration and tool execution.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="rag-support-assistant" aria-label="View project: Agentic RAG support assistant">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="backend">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-5">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-services"/></svg></span>
+                <span class="entry__title">Distributed artifact cloning</span>
+                <span class="entry__summary">Fault-tolerant copying across tenants and regions</span>
+                <span class="entry__metric"><b>75–85%</b> less time, projected</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-5"><div>
+                <ul class="ticks">
+                  <li>Orchestrated distributed workflows with MassTransit Saga State Machines and Azure Service Bus.</li>
+                  <li>Replaced sequential cloning with an 8-worker bounded-concurrency pipeline.</li>
+                  <li>Designed priority-based dependency orchestration with fail-fast execution.</li>
+                  <li>Implemented compensating transactions and serialized metadata updates to keep data consistent during partial failures.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="artifact-cloning" aria-label="View project: Distributed artifact cloning">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="backend">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-6">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+                <span class="entry__title">Performance engineering</span>
+                <span class="entry__summary">Streaming, caching and leaner data for solution queries</span>
+                <span class="entry__metric"><b>90%</b> faster first byte</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-6"><div>
+                <ul class="ticks">
+                  <li>Implemented streaming responses, metadata caching with IMemoryCache and record-struct-based grouping.</li>
+                  <li>Improved time to first byte by 90%, reduced response payloads by 40% and lowered peak memory by 50%.</li>
+                  <li>Reduced API latency by 60% through caching, lazy loading and database query optimization.</li>
+                  <li>Cut dataset download time from 60 seconds to 10 seconds.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="solution-querying" aria-label="View project: Performance engineering">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="frontend">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-7">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span>
+                <span class="entry__title">Real-time and AI chat interfaces</span>
+                <span class="entry__summary">Live dashboards and streamed AI answers</span>
+                <span class="entry__metric"><b>60%</b> less grid load time</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-7"><div>
+                <ul class="ticks">
+                  <li>Built real-time analytics dashboards with React.js and WebSockets.</li>
+                  <li>Engineered an SSE streaming interface for AI answers, with delta updates, sequence validation and reducer-driven state.</li>
+                  <li>Reduced AG Grid load time by 60% through better data management and virtualization.</li>
+                  <li>Improved frontend performance with code splitting, lazy loading and Web Workers.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="real-time-interfaces" aria-label="View project: Real-time and AI chat interfaces">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="frontend">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-8">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-shapes"/></svg></span>
+                <span class="entry__title">Vue.js component library</span>
+                <span class="entry__summary">One tested, documented set of UI components for every team</span>
+                <span class="entry__metric"><b>~40%</b> faster frontend work</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-8"><div>
+                <ul class="ticks">
+                  <li>Architected reusable Vue.js components, including buttons, form controls, modals, dropdowns and tables.</li>
+                  <li>Designed flexible component APIs with props, events and slots, free of business-specific code.</li>
+                  <li>Wrote unit tests covering rendering, props, user interactions, events and edge cases.</li>
+                  <li>Integrated Storybook with interactive stories and usage documentation, bringing developers and designers closer together.</li>
+                  <li>Improved the frontend development cycle by approximately 40%.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="component-library" aria-label="View project: Vue.js component library">View project</button>
+              </div></div>
+            </article>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <article class="card entry" data-tone="frontend">
+              <h4><button class="entry__toggle" type="button" aria-expanded="false" aria-controls="entry-9">
+                <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span>
+                <span class="entry__title">AG Grid optimization</span>
+                <span class="entry__summary">Smooth scrolling and editing across very large datasets</span>
+                <span class="entry__metric"><b>100K+</b> records in a dataset</span>
+                <svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button></h4>
+              <div class="entry__panel" id="entry-9"><div>
+                <ul class="ticks">
+                  <li>Implemented AG Grid’s Server-Side Row Model to load rows in blocks on demand, reducing browser memory use.</li>
+                  <li>Updated only the changed rows with <code>applyTransaction()</code>, instead of refreshing the whole dataset.</li>
+                  <li>Cut rendering work with lightweight value formatters, memoization and stable references.</li>
+                  <li>Built dirty-data tracking, bulk save and debounced auto-save to batch edits and avoid unnecessary requests.</li>
+                </ul>
+                <button class="btn btn--ghost btn--small entry__project" type="button" data-open-project="grid-optimization" aria-label="View project: AG Grid optimization">View project</button>
+              </div></div>
+            </article>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (cards rendered by projects.js) ============ -->
+    <section class="section section--tint" id="projects" data-section aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="projects-title" data-reveal>Featured <em class="gradient-text">projects</em></h2>
+          <p class="section__lede" data-reveal>Professional work is described at a high level, and its source code is private.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects" data-filter-group="projects" data-reveal>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="professional" aria-pressed="false">Professional</button>
+          <button class="filter" type="button" data-filter="personal" aria-pressed="false">Personal</button>
+          <button class="filter" type="button" data-filter="ai" aria-pressed="false">Agentic AI</button>
+          <button class="filter" type="button" data-filter="backend" aria-pressed="false">Backend systems</button>
+          <button class="filter" type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+        </div>
+
+        <div class="projects" id="projects-grid"></div>
+        <p class="projects__more"><button class="btn btn--ghost" id="show-all-projects" type="button" aria-expanded="false" aria-controls="projects-grid" hidden><span>Show all projects</span><svg class="icon entry__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></p>
+        <noscript><p>Turn on JavaScript to see project cards and details.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE (nodes rendered by architecture.js) ============ -->
+    <section class="section" id="architecture" data-section data-nav="projects" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="architecture-title" data-reveal>Inside the <em class="gradient-text">Agentic RAG</em> Support Assistant</h2>
+          <p class="section__lede" data-reveal>Run the demo to follow a question from the gateway to a cited answer, or select any step to see what it does.</p>
+        </div>
+
+        <div class="arch" id="arch" data-reveal>
+          <div class="arch__bar">
+            <h3>Query pipeline</h3>
+            <button class="btn btn--primary btn--small" id="run-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Run Demo</span></button>
+          </div>
+
+          <ul class="arch__stages" aria-label="Stages">
+            <li data-stage="ask">Ask</li><li data-stage="plan">Plan</li><li data-stage="search">Search</li><li data-stage="write">Write</li><li data-stage="check">Check</li>
           </ul>
-        </nav>
-        <ul class="social">
-          <li>
-            <a
-              class="icon-btn"
-              data-link="github"
-              href="#contact"
-              aria-label="GitHub"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#i-github" /></svg
-            ></a>
+
+          <div class="arch__main">
+            <div class="diagram diagram--query" id="query-diagram"></div>
+
+            <aside class="inspector" aria-label="Step details">
+              <div class="inspector__node" id="inspector-node" aria-live="polite">
+                <h4 id="inspector-title">User Query</h4>
+                <p id="inspector-text"></p>
+              </div>
+              <div class="inspector__run">
+                <p class="inspector__note">Simulated in your browser. No AI service is called.</p>
+                <div class="demo-preview" id="demo-preview">
+                  <p class="demo-preview__question">How does hybrid retrieval pick a passage?</p>
+                  <div class="demo-preview__answer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <p class="demo-preview__hint">Press Run Demo to see the answer being written.</p>
+                </div>
+                <ol class="demo-log" id="demo-log"></ol>
+                <p class="demo-answer" id="demo-answer" hidden></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="arch__bar arch__bar--second">
+            <h3>Ingestion pipeline</h3>
+            <p>Builds the index that retrieval searches</p>
+          </div>
+          <div>
+            <div class="diagram diagram--ingest" id="ingest-diagram"></div>
+            <div class="ingest-note" id="ingest-note" aria-live="polite">
+              <h4></h4>
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <noscript><p>The interactive diagram needs JavaScript. The flow is: user query, FastAPI gateway, LangGraph orchestrator, intent classification, hybrid retrieval (BM25 and vector search), Reciprocal Rank Fusion, context preparation, LLM response generation, citation validation, streaming response.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section section--tint" id="achievements" data-section aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="achievements-title" data-reveal><em class="gradient-text">Achievements</em></h2>
+        </div>
+        <ul class="awards">
+          <li class="card award" data-reveal style="--i:0">
+            <span class="brand brand--leetcode" aria-hidden="true">
+              <svg viewBox="0 0 95 111">
+                <!-- The masks are strokes that "draw" each part of the logo -->
+                <mask id="lc-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="95" height="111"><path class="draw" pathLength="1" d="M54.4 6.4 11.8 52.2C4.6 60 5.3 72 13.2 79.400L33 98.8"/></mask>
+                <mask id="lc-orange" maskUnits="userSpaceOnUse" x="0" y="0" width="95" height="111"><path class="draw draw--2" pathLength="1" d="M72.5 87.6 61.4 98.600C53.7 106.2 41 106.3 33.1 98.900L13.2 79.400C5.3 72 4.6 60 11.8 52.200L29.6 33.100C36.8 25.4 50.4 24.6 58.7 31.200L74.9 44.3"/></mask>
+                <mask id="lc-bar" maskUnits="userSpaceOnUse" x="0" y="0" width="95" height="111"><path class="draw draw--3" pathLength="1" d="M41 65.600H88.2"/></mask>
+                <path mask="url(#lc-orange)" fill="#FFA116" d="M68.0063 83.0664C70.5 80.5764 74.5366 80.5829 77.0223 83.0809C79.508 85.579 79.5015 89.6226 77.0078 92.1127L65.9346 103.17C55.7187 113.371 39.06 113.519 28.6718 103.513C28.6117 103.456 23.9861 98.9201 8.72653 83.957C-1.42528 74.0029 -2.43665 58.0749 7.11648 47.8464L24.9282 28.7745C34.4095 18.6219 51.887 17.5122 62.7275 26.2789L78.9048 39.362C81.6444 41.5776 82.0723 45.5985 79.8606 48.3429C77.6488 51.0873 73.635 51.5159 70.8954 49.3003L54.7182 36.2173C49.0488 31.6325 39.1314 32.2622 34.2394 37.5006L16.4274 56.5727C11.7767 61.5522 12.2861 69.574 17.6456 74.8292C28.851 85.8169 37.4869 94.2846 37.4969 94.2942C42.8977 99.496 51.6304 99.4184 56.9331 94.1234L68.0063 83.0664Z"/>
+                <path mask="url(#lc-bar)" fill="#B3B3B3" d="M41.1067 72.0014C37.5858 72.0014 34.7314 69.1421 34.7314 65.615C34.7314 62.0879 37.5858 59.2286 41.1067 59.2286H88.1245C91.6454 59.2286 94.4997 62.0879 94.4997 65.615C94.4997 69.1421 91.6454 72.0014 88.1245 72.0014H41.1067Z"/>
+                <path mask="url(#lc-dark)" fill="#1A1A1A" d="M49.9118 2.02335C52.3173 -0.55232 56.3517 -0.686894 58.9228 1.72277C61.494 4.13244 61.6284 8.17385 59.2229 10.7495L16.4276 56.5729C11.7768 61.552 12.2861 69.5738 17.6453 74.8292L37.4088 94.2091C39.9249 96.6764 39.968 100.72 37.505 103.24C35.042 105.761 31.0056 105.804 28.4895 103.337L8.72593 83.9567C-1.42529 74.0021 -2.43665 58.0741 7.1169 47.8463L49.9118 2.02335Z"/>
+              </svg>
+            </span>
+            <svg class="award__emblem" viewBox="0 0 120 120" aria-hidden="true"><path class="emblem__pulse" d="M60 8 104 23V57C104 84 86 103 60 113 34 103 16 84 16 57V23Z"/><path class="emblem__pulse emblem__pulse--2" d="M60 8 104 23V57C104 84 86 103 60 113 34 103 16 84 16 57V23Z"/><path class="emblem__fill" pathLength="1" d="M60 8 104 23V57C104 84 86 103 60 113 34 103 16 84 16 57V23Z"/><path class="emblem__line" pathLength="1" d="M60 21 92 32V57C92 77 79 91 60 99 41 91 28 77 28 57V32Z"/><path class="emblem__mark" pathLength="1" d="M46 47 34 60 46 73M74 47 86 60 74 73M66 41 54 79"/></svg>
+            <h3>LeetCode <strong>Guardian</strong></h3>
+            <a class="award__link" data-link="leetcode" href="#contact">LeetCode profile<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </li>
-          <li>
-            <a
-              class="icon-btn"
-              data-link="linkedin"
-              href="#contact"
-              aria-label="LinkedIn"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#i-linkedin" /></svg
-            ></a>
+          <li class="card award" data-reveal style="--i:1">
+            <span class="brand brand--codechef" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#5B4638">
+                <path class="chef__hat" d="M11.2574.0039c-.37.0101-.7353.041-1.1003.095C9.6164.153 9.0766.4236 8.482.694c-.757.3244-1.5147.6486-2.2176.7027-1.1896.3785-1.568.919-1.8925 1.3516 0 .054-.054.1079-.054.1079-.4325.865-.4873 1.73-.325 2.5952.1621.5407.3786 1.0282.5408 1.5148.3785 1.0274.7578 2.0007.92 3.1362.1622.3244.3235.7571.4316 1.1897.2704.8651.542 1.8383 1.353 2.5952l.0057-.0028c.0175.0183.0301.0387.0482.0568.0072-.0036.0141-.0063.0213-.0099l-.0213-.5849c.6489-.9733 1.5673-1.6221 2.865-1.8925.5195-.1093 1.081-.1497 1.6625-.1278a8.7733 8.7733 0 0 1 1.7988.2357c1.4599.3785 2.595 1.1358 2.6492 1.7846.0273.3549.0398.6952.0326 1.0364-.001.064-.0046.1285-.007.193l.1362.0682c.075-.0375.1424-.107.2059-.1902.0008-.001.002-.002.0028-.0028.0018-.0023.0039-.0061.0057-.0085.0396-.0536.0747-.1236.1107-.1931.0188-.0377.0372-.0866.0554-.1292.2048-.4622.362-1.1536.538-1.9635.0541-.2703.1092-.4864.1633-.7027.4326-.9733 1.0266-1.8382 1.6213-2.6492.9733-1.3518 1.8928-2.5962 1.7846-4.0561-1.784-3.4608-4.2718-4.0017-5.5695-4.272-.2163-.0541-.3233-.0539-.4856-.108-1.3382-.2433-2.4945-.3953-3.6046-.3648zm5.0428 14.3788a9.8602 9.8602 0 0 0-.0326-.9824c-.0541-.703-1.1892-1.46-2.7032-1.8386-.588-.1336-1.1764-.2142-1.7448-.2356-.539-.0137-1.0657.0248-1.5546.1277-1.2436.2704-2.2162.9193-2.811 1.8925l.0511 1.431c.6672-.3558 1.7326-.8747 3.139-.9994.0662-.0059.1368-.0059.2044-.0099.1177-.013.2667-.044.4444-.044 1.6075 0 3.2682.5336 4.8767 1.6483.039-.2744.0611-.549.071-.8234l.044.0227c.0028-.0622.0143-.1268.0156-.1888zM11.256.0578c.1239-.0034.2538.01.379.0114-.23-.0022-.4588.0026-.6871.0156.103-.0061.2046-.0242.308-.027zm.4983.0156c.6552.014 1.3255.0711 2.0387.1803-.6834-.0987-1.3646-.1671-2.0387-.1803zm-1.3147.0554c-.076.0087-.1527.0133-.2285.0241-.8168.1167-1.7742.7015-2.75 1.045.3545-.1323.7143-.2957 1.0747-.4501C9.0765.4774 9.6705.207 10.1571.1529c.0939-.0139.1886-.0133.2825-.0241zm-.2285.24c.1622 0 .3787-.0002.5409.0539-.1425-.0357-.2595-.026-.3706-.0142a1.174 1.174 0 0 1 .3166.0681c.5796 1.0012-.4264 5.2791-.6786 8.1492.1559 1.0276.3138 1.9963.4628 2.7201-.7029-1.7843-1.4067-4.921-1.5148-7.354-.054-.9733.001-1.8386.2172-2.4874C9.401.8557 9.7244.4228 10.2111.3687zm3.1361.271c-.811 2.1088-.9184 6.1092-.9725 7.3528-.054.5407-.0001 1.73.054 2.5952 0 .2163.054.4325.054.6488 0-.2163-.054-.3786-.054-.5948-.4326-3.2442-.974-7.1362.9185-10.002zm3.352.3777c-.2704 2.1628-1.4047 3.191-1.7832 5.2998-.1081 1.6762-.325 3.6222-.379 5.2984-.0541-1.6762-.0007-3.4601.2697-5.2444.2703-1.8384.8651-3.6776 1.8925-5.3538zm-10.381.433c-.3581.1194-.632.248-.8575.3805.2317-.1358.4996-.2666.8575-.3805zm.2101.1974c.2155.0025.4384.0734.6006.2357-.0067-.004-.0078-.0033-.0142-.0071.1331.0929.2666.2093.3932.3847-.2036.9673.2553 3.0317.0398 4.6694.0763 1.5485.0717 3.1804.849 4.4594-.9796-1.5107-1.176-3.4375-1.3218-5.236-.1128-1.0907-.2035-2.0969-.4642-2.9033-.144-.3047-.2684-.5745-.3833-.822-.0247-.0369-.0447-.0784-.071-.1135-.1082-.1082-.1619-.2696-.1619-.3777 0-.054.0539-.1618.108-.1618.054-.0541.1616-.0553.2157-.1094a1.013 1.013 0 0 1 .2101-.0184zm-1.3459.6133c-.0604.0201-.0923.041-.1405.061.1768-.034.3617.0339.5196.318-.1877.8916.4364 3.3685.4288 5.104.3124 1.8478.5496 3.8498 1.5716 5.1152C6.3723 11.5076 5.886 9.1286 5.5076 7.128 5.183 5.56 4.9125 4.2086 4.3718 3.776c-.054-.1081-.1079-.163-.1079-.2711 0-.1622-.0002-.3786.1079-.5949-.2772.6337-.4047 1.2673-.3706 1.901-.0445-.6487.0857-1.2905.3706-1.901 0-.054.054-.0538.054-.1079.012-.016.0314-.0349.044-.0511.0618-.0983.1308-.189.2257-.257.0557-.0615.0965-.1191.159-.1817-.0526.0555-.0872.1092-.1335.1647.0273-.018.0523-.0368.0838-.0525.1081-.1082.2154-.1633.3776-.1633zm-.3776.1633c-.0038.0075-.0076.0111-.0114.0184.0125-.0099.0242-.0208.037-.0298-.0074.0037-.0182.0077-.0256.0114zm14.7608 1.1343c-.0017.0052-.004.0104-.0057.0156.0378-.005.0751-.0173.1135-.0156-.0378-.0022-.0763.0103-.115.0199-.8634 2.6418-1.8874 5.2844-2.9118 7.9262a.0184.0184 0 0 1-.0015.0028c-.0874.4652-.234.8842-.5395 1.1898.4326-.4867.4854-1.1907.5395-2.0558.054-.811.0544-1.6761.487-2.5413 0-.0531.0012-.1058.0525-.159.0003-.0009.0012-.0019.0015-.0028.0973-.3524.202-.6885.3166-1.018.4183-1.2896 1.1396-3.1653 2.0131-3.3405.0163-.0052.034-.018.0497-.0213z"/>
+                <path d="M8.3726 16.2113l-.3238.1079c.1623.2163.2696.379.3777.433.1081.054.2168.108.379.108.0541 0 .1618 0 .2159-.054l.812-.2698c.0541 0 .1078-.054.1619-.054.1081 0 .1616 0 .2697.054l.2712.2698.2697-.054c-.1081-.1622-.2695-.3236-.3776-.3776-.1082-.0541-.2169-.1094-.379-.1094h-.108l-.866.3252h-.1618c-.1082 0-.2157 0-.2698-.054-.054-.054-.163-.1629-.2712-.3251zM5.7773 16.7523c-.2703.1621-.649.4324-1.1897.6487-.5407.2163-.9734.4325-1.1897.6488-.2163.2163-.3237.4326-.3237.6488 0 .1082.0537.1632.1618.2172.054.0541.1632.0539.2172.108.757.3244 1.5133.7019 2.2162 1.0803.1082.0541.2171.1632.2712.2173.054.054.1078.054.1618.054.1082 0 .2695-.0538.3777-.162.1081-.108.1632-.217.1632-.325 0-.1082-.055-.1618-.1632-.2158 0 0-.4328-.2165-1.1898-.541-.4866-.2162-.9179-.4326-1.1883-.5948.1623-.2704.486-.4865.9726-.7028.5407-.2163.9196-.4326 1.0818-.5948.054-.0541.054-.1078.054-.1619 0-.054-.0539-.1631-.108-.2172-.054-.054-.163-.1079-.2711-.1079zM17.0243 16.7523c-.054 0-.1618.0537-.2158.1078-.0541.1081-.1093.1632-.1093.2172v.054c.1622.1622.3797.2695.7041.3776.2704.054.5403.1632.8107.2172.3244.1082.5407.2693.6488.4856v.0553c0 .0541-.1088.1616-.3251.2698-.1082.054-.3245.2167-.5949.433-.2703.1622-.4326.3236-.5948.3776-.2163.1082-.3776.217-.4316.3252-.0541.054-.054.1077-.054.1618 0 .1081.0539.1077.108.2158.054.1081.1616.1093.2157.1093.054 0 .1078-.0554.1619-.0554.2703-.1622.6492-.3782 1.0818-.7567.4866-.3784.8655-.6484 1.0818-.8106.2163-.1082.3237-.2169.3237-.379 0-.0541.0002-.1618-.1079-.2159-.3785-.4325-.9185-.7022-1.5674-.9185-.1081-.0541-.2704-.1092-.5948-.1633-.1622-.054-.3249-.1079-.433-.1079zM11.2389 20.4293l.1619.3237c.054.1081.1076.163.2158.2711.054.054.163.1619.2712.1619h.1078c.1082 0 .1618 0 .2158-.054.0541-.054.1632-.0538.2173-.1079l.1618-.1618c.054-.054.108-.1092.108-.1633.054-.054.0537-.1078.1078-.1618 0-.0541.054-.108.054-.108-.0541.1082-.1618.2156-.2158.3238-.1082.054-.1616.1632-.2698.1632-.1081.0541-.217.054-.3251.054s-.2157.0001-.2697-.054c-.1082 0-.1632-.0538-.2173-.1079l-.1618-.1632c-.054-.0541-.1078-.1618-.1619-.2158z"/>
+                <path class="chef__eyes" d="M14.0500 17.5629c-.2704 0-.4866.055-.6488.2172-.2163.1622-.2699.4323-.2158.7567 0 .2703.1075.4865.2697.7027.1622.2163.3786.3252.5949.3252.1622 0 .2708-.0553.433-.1094.2703-.1622.379-.4319.379-.9185 0-.3785-.109-.6485-.2711-.8107-.1622-.1081-.3246-.1632-.541-.1632zM9.5623 17.6169c-.2704 0-.4866.055-.6488.2171-.2163.1622-.27.4323-.2158.7567 0 .2704.1075.4865.2697.7028s.3786.3251.5949.3251c.1622 0 .2708-.0552.433-.1093.2703-.1622.3776-.432.3776-.9186 0-.4325-.1075-.7025-.2697-.8106-.1622-.1082-.3247-.1633-.541-.1633zM9.5623 18.2670c.1622 0 .2711.1076.2711.2698 0 .1622-.163.2697-.2711.2697-.1622 0-.2698-.1075-.2698-.2697s.1076-.2698.2698-.2698zM13.9421 18.3210c.1622 0 .2711.1075.2711.2697 0 .1082-.109.2698-.2711.2698-.1622 0-.2698-.1076-.2698-.2698 0-.1622.1076-.2697.2698-.2697z"/>
+                <path class="chef__moustache" d="M10.3729 21.4571c-1.1355 0-1.8377 1.5136-3.4598.1619-.4326 2.6494 2.7583 2.866 4.11 1.7306.9192-.811.6475-1.9465-.6502-1.8925zM13.2393 21.4571c-1.2977-.054-1.568 1.0815-.6488 1.8925 1.3518 1.1355 4.5412.9188 4.1087-1.7306-1.6221 1.3517-2.2703-.1619-3.4599-.1619z"/>
+              </svg>
+            </span>
+            <svg class="award__emblem" viewBox="0 0 120 120" aria-hidden="true"><path class="emblem__fill" pathLength="1" d="M60.0 28.0L71.3 52.5L98.0 55.6L78.3 73.9L83.5 100.4L60.0 87.2L36.5 100.4L41.7 73.9L22.0 55.6L48.7 52.5Z"/><path class="emblem__solid" style="--s:0" d="M14.0 38.0L16.8 44.1L23.5 44.9L18.6 49.5L19.9 56.1L14.0 52.8L8.1 56.1L9.4 49.5L4.5 44.9L11.2 44.1Z"/><path class="emblem__solid" style="--s:1" d="M38.0 10.0L40.8 16.1L47.5 16.9L42.6 21.5L43.9 28.1L38.0 24.8L32.1 28.1L33.4 21.5L28.5 16.9L35.2 16.1Z"/><path class="emblem__solid" style="--s:2" d="M82.0 10.0L84.8 16.1L91.5 16.9L86.6 21.5L87.9 28.1L82.0 24.8L76.1 28.1L77.4 21.5L72.5 16.9L79.2 16.1Z"/><path class="emblem__solid" style="--s:3" d="M106.0 38.0L108.8 44.1L115.5 44.9L110.6 49.5L111.9 56.1L106.0 52.8L100.1 56.1L101.4 49.5L96.5 44.9L103.2 44.1Z"/><path class="emblem__solid" style="--s:4" d="M60.0 50.0L65.4 61.6L78.1 63.1L68.7 71.8L71.2 84.4L60.0 78.1L48.8 84.4L51.3 71.8L41.9 63.1L54.6 61.6Z"/></svg>
+            <h3>CodeChef <strong>5<span class="award__star" aria-hidden="true">&#9733;</span><span class="sr-only"> Star</span></strong></h3>
+            <a class="award__link" data-link="codechef" href="#contact">CodeChef profile<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </li>
-          <li>
-            <a
-              class="icon-btn"
-              data-link="email"
-              href="#contact"
-              aria-label="Email"
-              ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg
-            ></a>
-          </li>
-          <li>
-            <a
-              class="icon-btn"
-              data-link="leetcode"
-              href="#contact"
-              aria-label="LeetCode"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#i-leetcode" /></svg
-            ></a>
+          <li class="card award" data-reveal style="--i:2">
+            <span class="brand brand--codeforces" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path class="bar" fill="#F9C22E" d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3z"/>
+                <path class="bar bar--2" fill="#1F8ACB" d="M13.5 3c.828 0 1.5.672 1.5 1.5v15c0 .828-.672 1.5-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3z"/>
+                <path class="bar bar--3" fill="#C62828" d="M22.5 10.5c.828 0 1.5.672 1.5 1.5v7.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V12c0-.828.672-1.5 1.5-1.5h3z"/>
+              </svg>
+            </span>
+            <svg class="award__emblem" viewBox="0 0 120 120" aria-hidden="true"><path class="emblem__rays" d="M60 4V-7M36 5 30-4M84 5 90-4M18 13 9 6M102 13 111 6"/><path class="emblem__fill" pathLength="1" d="M34 14H86V46C86 64 75 76 60 76 45 76 34 64 34 46Z"/><path class="emblem__line" pathLength="1" d="M34 24H16C16 42 23 53 37 56M86 24H104C104 42 97 53 83 56M60 76V94"/><path class="emblem__fill" pathLength="1" d="M42 94H78L84 110H36Z"/><path class="emblem__solid" style="--s:0" d="M60.0 28.0L64.2 37.2L74.3 38.4L66.8 45.2L68.8 55.1L60.0 50.2L51.2 55.1L53.2 45.2L45.7 38.4L55.8 37.2Z"/></svg>
+            <h3>Codeforces <strong>Expert</strong></h3>
+            <a class="award__link" data-link="codeforces" href="#contact">Codeforces profile<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </li>
         </ul>
       </div>
-      <p class="container footer__legal">
-        © <span id="year">2026</span>
-        <span data-config="name">Abhijit Suryawanshi</span>
-      </p>
-    </footer>
+    </section>
 
-    <a
-      class="icon-btn back-to-top"
-      id="back-to-top"
-      href="#home"
-      aria-label="Back to top"
-      ><svg class="icon" aria-hidden="true"><use href="#i-up" /></svg
-    ></a>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" data-section aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div>
+          <h2 class="section__title contact__title" id="contact-title" data-reveal>Let's Build Something <em class="gradient-text">Amazing</em></h2>
+          <p class="section__lede" data-reveal>I'm currently open to Software Engineering, Backend Engineering, Full-Stack Development, and Agentic AI opportunities.</p>
 
-    <!-- Project details (native dialog: focus trapping and Escape are built in) -->
-    <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
-      <div class="modal__box" id="modal-content"></div>
-    </dialog>
+          <ul class="contact__list" data-reveal>
+            <li class="contact__card contact__card--wide" data-tone="ai">
+              <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <p>Write to me <a data-link="email" data-link-text href="#contact">Email</a></p>
+              <button class="btn btn--ghost btn--small" id="copy-email" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span></button>
+            </li>
+            <li class="contact__card" data-tone="backend">
+              <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+              <p>Connect on <a data-link="linkedin" href="#contact">LinkedIn</a></p>
+            </li>
+            <li class="contact__card" data-tone="github">
+              <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+              <p>See my code on <a data-link="github" href="#contact">GitHub</a></p>
+            </li>
+            <li class="contact__card contact__card--wide" data-tone="database">
+              <span class="card-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <p>Based in <strong data-config="location">Bangalore, India</strong></p>
+            </li>
+          </ul>
+        </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
+        <form class="card form" id="contact-form" data-tone="company" novalidate data-reveal>
+          <div class="card-art" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+          <!-- The plane moves on as fields are completed and takes off with the message (animations.js) -->
+          <svg class="flight field--full" id="flight" viewBox="0 0 400 60" aria-hidden="true">
+            <path class="flight__route" d="M18 42C90 6 135 58 205 34S320 10 378 24"/>
+            <path class="flight__trail" pathLength="1" d="M18 42C90 6 135 58 205 34S320 10 378 24"/>
+            <g class="flight__plane"><g class="flight__shape"><path class="flight__wing" d="M16 0-13-11-7 0Z"/><path class="flight__fold" d="M16 0-7 0-13 10Z"/></g></g>
+          </svg>
+          <div class="field">
+            <label for="cf-name"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cf-name-error">
+            <p class="field__error" id="cf-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="cf-email-error">
+            <p class="field__error" id="cf-email-error"></p>
+          </div>
+          <div class="field field--full">
+            <label for="cf-subject"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Subject</label>
+            <input id="cf-subject" name="subject" type="text" required maxlength="120" aria-describedby="cf-subject-error">
+            <p class="field__error" id="cf-subject-error"></p>
+          </div>
+          <div class="field field--full">
+            <label for="cf-message"><svg class="icon" aria-hidden="true"><use href="#i-prompt"/></svg>Message</label>
+            <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="1500" aria-describedby="cf-message-error"></textarea>
+            <p class="field__error" id="cf-message-error"></p>
+          </div>
+          <div class="form__foot field--full">
+            <button class="btn btn--primary" type="submit">Send Message<svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="form__status" id="form-status" role="status">Opens a ready-to-send message in your email app.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cta" data-reveal>
+        <span class="cta__shape" aria-hidden="true"></span><span class="cta__shape cta__shape--2" aria-hidden="true"></span>
+        <div>
+          <h2>Let's work together</h2>
+          <p>Take my resume with you, or have another look at what I've built.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn cta__main" data-resume href="assets/resume.pdf" download="Abhijit-Suryawanshi-Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
+          <a class="btn cta__second" href="#projects">See My Projects</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="#home" aria-label="Back to top"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="logo__line" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><path class="logo__light" pathLength="1" d="M8.5 45 19.5 19 30.5 45H46.5a6.5 6.5 0 0 0 0-13H42a6.5 6.5 0 0 1 0-13H54.5"/><circle class="logo__node" cx="19.5" cy="40.5" r="3.2"/></svg></span></a>
+        <p>Scalable software and intelligent AI systems.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="social">
+        <li><a class="icon-btn" data-link="github" href="#contact" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        <li><a class="icon-btn" data-link="linkedin" href="#contact" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a class="icon-btn" data-link="email" href="#contact" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+      </ul>
+    </div>
+    <p class="container footer__legal">© <span id="year">2026</span> <span data-config="name">Abhijit Suryawanshi</span></p>
+  </footer>
+
+  <a class="icon-btn back-to-top" id="back-to-top" href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+
+  <!-- Project details (native dialog: focus trapping and Escape are built in) -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__box" id="modal-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>

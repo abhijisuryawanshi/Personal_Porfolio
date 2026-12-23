@@ -24,19 +24,19 @@ Then visit http://localhost:5500.
 
 | What | Where |
 | --- | --- |
+| Logo | `index.html` (search for `logo__mark`: loader, header, footer) and `assets/icons/favicon.svg` |
 | Name, initials, location, availability badge, job title, company | `js/config.js` |
 | Email, GitHub, LinkedIn, LeetCode, CodeChef, Codeforces | `js/config.js` (set a link to `''` to hide it) |
 | Rotating hero roles, resume and photo paths, contact form service | `js/config.js` |
 | Page title, search description, sharing preview | The `<head>` of `index.html` |
-| Headline, about, experience, skills, achievements | `index.html` (each section is marked with a comment) |
+| Headline, experience, skills, achievements | `index.html` (each section is marked with a comment) |
 | Projects | `PROJECTS` in `js/projects.js` |
+| Short scene on each project card | `SCENES` in `js/previews.js` |
 | Interactive tech stack tiles | `TECHNOLOGIES` in `js/stack.js` |
 | Architecture steps and demo script | `js/architecture.js` |
 | Colors, fonts, spacing | Tokens at the top of `css/style.css` |
 
-**Statistics:** `data-count="{60}–{70}%"` animates every number inside braces. Update the visible text next to it as well.
-
-**Skills:** copy a `<li class="chip">` line. Icons live in the sprite at the top of `index.html`; use any of them with `#i-name`.
+**Skills:** copy a `<li class="chip">` line and set `--c` to the color of that technology. Icons live in the sprite at the top of `index.html`; use any of them with `#i-name`.
 
 ## Share one project
 
@@ -48,10 +48,11 @@ Copy an object in the `PROJECTS` array in `js/projects.js`:
 
 ```js
 {
+  icon: 'cube',                  // any icon from the sprite, without "i-"
   id: 'my-project',              // unique, used by the details button
   title: 'My Project',
   kind: 'personal',              // 'personal' or 'professional'
-  categories: ['ai'],            // 'ai', 'backend' or both
+  categories: ['ai'],            // any of 'ai', 'backend', 'frontend'
   description: 'One or two sentences.',
   technologies: ['Python', 'FastAPI'],
   features: ['First three appear on the card', 'All appear in the details'],
@@ -65,11 +66,13 @@ Copy an object in the `PROJECTS` array in `js/projects.js`:
 }
 ```
 
-The first project in the list gets the wide feature card.
+The first category sets the card's color (`ai`, `backend` or `frontend`). The first four projects show on the page and the rest sit behind "Show all", so keep the strongest at the top.
+
+Add `featured: true` to give a project a wide card. Cards fill rows of two, so keep an even number of normal cards between wide ones.
 
 ## Add or replace the profile photo
 
-Save your photo as `assets/images/profile.jpg`. It appears in the hero and the About section, with no code changes.
+Save your photo as `assets/images/profile.jpg`. It appears in the hero, with no code changes.
 
 - Any size or shape works: it is cropped to a square, never stretched. A square photo of about 800 x 800 px, under 300 KB, is ideal.
 - If your face is off centre, adjust `--photo-focus` at the top of `css/style.css` (horizontal, then vertical; `50% 0%` keeps the top).
@@ -263,9 +266,10 @@ portfolio/
 │   ├── theme.js           theme toggle, runs before first paint
 │   ├── main.js            navigation, filters, form
 │   ├── projects.js        project data, cards, details dialog
+│   ├── previews.js        short scenes on the project cards
 │   ├── stack.js           interactive tech stack honeycomb
 │   ├── architecture.js    diagram and demo simulation
-│   └── animations.js      reveals, counters, typing, canvases
+│   └── animations.js      reveals, typing, canvases
 ├── scripts/
 │   ├── check.mjs          finds mistakes before publishing
 │   └── build.mjs          prepares _site/ for publishing
